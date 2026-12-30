@@ -8,9 +8,15 @@ Pocket Player is a lightweight offline music library. Choose the download for yo
 
 | Edition | Download | Status |
 | --- | --- | --- |
-| **CHROMEBOOK VERSION** | [**Download Pocket Player.html**](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html) | Available · no installation |
-| **WINDOWS DESKTOP VERSION** | [Windows desktop information](docs/windows.md) | Native package not yet released |
-| **WINDOWS DESKTOP INSTALLER** | [Windows installer information](docs/windows.md) | EXE installer not yet released |
+| **CHROMEBOOK VERSION DOWNLOAD** | [**Download Pocket Player.html**](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html) | Available · no installation |
+| **WINDOWS DESKTOP DOWNLOAD** | [Windows portable EXE — build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) | Pending build and testing |
+| **WINDOWS DESKTOP INSTALLER** | [Windows setup EXE — build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) | Pending build and testing |
+| **MAC DESKTOP DOWNLOAD — APPLE SILICON** | [Apple Silicon DMG — build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) | Pending build and testing |
+| **MAC DESKTOP DOWNLOAD — INTEL** | [Intel DMG — build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) | Pending build and testing |
+| **LINUX DESKTOP DOWNLOAD** | [Linux AppImage — build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) | Pending build and testing |
+| **LINUX DESKTOP INSTALLER** | [Linux DEB — build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) | Pending build and testing |
+
+**Desktop editions:** the build configuration is in place, but no verified downloadable binaries have been released yet. Once builds are tested, packages can be published in [Releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases). See [desktop installation and architecture notes](docs/windows.md). The desktop packages bundle Electron and will be considerably larger than the HTML file.
 
 You do not need to clone the repository, download the source code, or create a GitHub account to download the Chromebook edition. It also works on Windows in Chrome or Edge.
 

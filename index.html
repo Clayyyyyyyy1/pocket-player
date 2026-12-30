@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline USB Music Player</title>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/library.js"></script>
+<script defer src="js/player.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">USB / OFFLINE</p><h1>Music library</h1><p>Play your local MP3 collection.</p></header>
+<section class="controls">
+<label class="button" for="folder">Choose music folder</label>
+<input id="folder" type="file" webkitdirectory multiple>
+<label class="button secondary" for="files">Choose files</label>
+<input id="files" type="file" accept=".mp3,audio/mpeg" multiple>
+<label for="search" class="sr-only">Search tracks</label>
+<input id="search" type="search" placeholder="Search tracks">
+</section>
+<p id="status" role="status">Select a folder or MP3 files to begin.</p>
+<ul id="tracks" aria-label="Music tracks"></ul>
+<footer><p id="now-playing">Nothing playing</p><audio id="audio" controls preload="metadata"></audio><div class="transport"><button id="previous" disabled>Previous</button><button id="next" disabled>Next</button></div></footer>
+</main>
+</body>
+</html>

@@ -36,16 +36,19 @@ These are published, unsigned v1.1.0 preview builds, compiled on Windows. Manual
 
 Both Linux packages were built locally using Ubuntu on WSL2 and are published as v1.1.0 previews. Native Linux installation and playback testing remain outstanding.
 
-### macOS
+### macOS — Apple Silicon and Intel
 
-Native packages are not yet published. The HTML edition is available as an alternative.
+[![Download macOS Apple Silicon](https://img.shields.io/badge/DOWNLOAD-macOS%20APPLE%20SILICON-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)
 
-| Edition | Intended package | Status |
-| --- | --- | --- |
-| macOS — Apple Silicon (M-series) | ARM64 DMG | Pending build |
-| macOS — Intel | x64 DMG | Pending build |
+**[Download macOS Apple Silicon](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)** · 120.0 MB · ARM64 ZIP for M-series Macs.
 
-[View build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) · [Desktop installation notes](docs/windows.md)
+[![Download macOS Intel](https://img.shields.io/badge/DOWNLOAD-macOS%20INTEL-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)
+
+**[Download macOS Intel](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)** · 124.7 MB · x64 ZIP for Intel Macs.
+
+Each ZIP contains a macOS .app bundle, packaged on Ubuntu WSL2 using Electron Packager. These are experimental, not Developer ID signed or notarized, and have not been tested on a Mac. Gatekeeper or architecture-specific signing requirements may prevent startup. The HTML edition remains available as an alternative.
+
+[Automated build history](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) · [Desktop installation notes](docs/windows.md)
 
 **Mobile platforms:** No iOS or Android releases are currently planned.
 
@@ -68,6 +71,15 @@ The preview executables are unsigned. Windows may display a security warning. Fo
 - **DEB:** Download the file and install it using your distribution's package installer or run `sudo apt install ./Pocket-Player-Linux-amd64.deb` in its download directory.
 
 Open Pocket Player, choose **Music folder**, and select a track. Linux distribution compatibility and playback still require testing.
+
+### macOS
+
+1. In Apple menu > About This Mac, check whether your Mac uses an Apple chip or Intel processor.
+2. Download the corresponding ZIP above and extract it using Archive Utility.
+3. Move Pocket Player.app to Applications and open it normally.
+4. Choose **Music folder** and select your audio files.
+
+These experimental archives are not Developer ID signed or notarized. If macOS blocks the app or it fails to start, use the standalone HTML edition instead; do not bypass security or device policies.
 
 ### Chromebook / USB setup
 
@@ -110,7 +122,7 @@ Browser storage is best effort and can be unavailable or device-specific with lo
 
 ## Status
 
-V1.1 multi-format implementation. Windows and Linux portable and installer preview packages are published; macOS native packages remain pending. The standalone launcher contains all six scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
+V1.1 multi-format implementation. All six desktop preview packages are published for Windows, Linux and macOS, alongside the standalone Chromebook/USB HTML. The macOS archives are experimental and runtime validation on actual Macs is outstanding. The standalone launcher contains all six scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
 
 ## Audio formats
 

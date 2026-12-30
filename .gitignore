@@ -23,3 +23,8 @@ node_modules/
 *.aifc
 *.webm
 *.mp4
+
+# Generated desktop packages
+/desktop/node_modules/
+/desktop/dist/
+/desktop/player.html

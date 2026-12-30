@@ -2,53 +2,53 @@
 
 **Your music. Your device. No internet required.**
 
-A lightweight, offline music library and player for your own audio files. No account, streaming subscription or internet connection required for playback.
+A free, open-source, lightweight offline music library and player for your own audio files. No account, streaming subscription or internet connection required for playback.
 
 ## Download Pocket Player
 
 ### Chromebook / USB — no installation
 
-[![Download Chromebook version](https://img.shields.io/badge/DOWNLOAD-CHROMEBOOK%20%2F%20USB-39764A?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html)
+[![Download Chromebook version](https://img.shields.io/badge/DOWNLOAD-CHROMEBOOK%20%2F%20USB-39764A?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/raw/refs/heads/main/Pocket%20Player.html)
 
-**[Download Pocket Player.html](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html)** · Open in Chrome or Edge. Works on other operating systems with compatible browsers, too.
+**[Download Pocket Player.html](https://github.com/Clayyyyyyyy1/pocket-player/raw/refs/heads/main/Pocket%20Player.html)** · Open in Chrome or Edge. Works on other operating systems with compatible browsers, too.
 
 ### Windows 10 / 11 — x64
 
-[![Download Windows installer](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20INSTALLER-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)
+[![Download Windows installer](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20INSTALLER-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)
 
-**[Download Windows installer](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)** · 121.5 MB · Recommended for normal installation.
+**[Download Windows installer](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)** · 121.5 MB · Recommended for normal installation.
 
-[![Download Windows portable](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20PORTABLE-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)
+[![Download Windows portable](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20PORTABLE-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)
 
-**[Download Windows portable](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)** · 110.5 MB · No installation wizard required.
+**[Download Windows portable](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)** · 110.5 MB · No installation wizard required.
 
 These are published, unsigned v1.1.0 preview builds, compiled on Windows. Manual installation and full playback validation are not yet documented.
 
 ### Linux — x86-64
 
-[![Download Linux AppImage](https://img.shields.io/badge/DOWNLOAD-LINUX%20APPIMAGE-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)
+[![Download Linux AppImage](https://img.shields.io/badge/DOWNLOAD-LINUX%20APPIMAGE-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)
 
-**[Download Linux AppImage](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)** · 125.6 MB · Portable edition.
+**[Download Linux AppImage](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)** · 125.6 MB · Portable edition.
 
-[![Download Linux DEB](https://img.shields.io/badge/DOWNLOAD-LINUX%20DEB-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)
+[![Download Linux DEB](https://img.shields.io/badge/DOWNLOAD-LINUX%20DEB-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)
 
-**[Download Linux DEB](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)** · 101.2 MB · Installer for Debian, Ubuntu and Linux Mint.
+**[Download Linux DEB](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)** · 101.2 MB · Installer for Debian, Ubuntu and Linux Mint.
 
 Both Linux packages were built locally using Ubuntu on WSL2 and are published as v1.1.0 previews. Native Linux installation and playback testing remain outstanding.
 
 ### macOS — Apple Silicon and Intel
 
-[![Download macOS Apple Silicon](https://img.shields.io/badge/DOWNLOAD-macOS%20APPLE%20SILICON-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)
+[![Download macOS Apple Silicon](https://img.shields.io/badge/DOWNLOAD-macOS%20APPLE%20SILICON-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)
 
-**[Download macOS Apple Silicon](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)** · 120.0 MB · ARM64 ZIP for M-series Macs.
+**[Download macOS Apple Silicon](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)** · 120.0 MB · ARM64 ZIP for M-series Macs.
 
-[![Download macOS Intel](https://img.shields.io/badge/DOWNLOAD-macOS%20INTEL-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)
+[![Download macOS Intel](https://img.shields.io/badge/DOWNLOAD-macOS%20INTEL-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)
 
-**[Download macOS Intel](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)** · 124.7 MB · x64 ZIP for Intel Macs.
+**[Download macOS Intel](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)** · 124.7 MB · x64 ZIP for Intel Macs.
 
 Each ZIP contains a macOS .app bundle, packaged on Ubuntu WSL2 using Electron Packager. These are experimental, not Developer ID signed or notarized, and have not been tested on a Mac. Gatekeeper or architecture-specific signing requirements may prevent startup. The HTML edition remains available as an alternative.
 
-[Automated build history](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) · [Desktop installation notes](docs/windows.md)
+[Automated build history](https://github.com/Clayyyyyyyy1/pocket-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/pocket-player/releases) · [Desktop installation notes](docs/windows.md)
 
 **Mobile platforms:** No iOS or Android releases are currently planned.
 
@@ -127,3 +127,7 @@ V1.1 multi-format implementation. All six desktop preview packages are published
 ## Audio formats
 
 Recognized extensions: MP3, FLAC, M4A/M4B, AAC, WAV, OGG/OGA, Opus, WebM, MP4, AIFF/AIF/AIFC and WMA. Playback depends on the browser and the actual codec inside the file. AIFF, WMA, some AAC/MP4 codecs (including ALAC), and unusual WAV codecs may not play; convert unsupported files to MP3 or FLAC. No extra decoder is downloaded or installed. WebM, raw AAC and WMA currently use filename/folder metadata fallback. Files remain local and existing collection identifiers are unchanged.
+
+## License
+
+Pocket Player's original source code is available under the [MIT License](LICENSE). You may use, modify and redistribute it, including commercially, subject to the copyright and license notice requirements. Third-party components remain subject to their respective licenses. No music is included.

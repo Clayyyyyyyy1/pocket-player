@@ -43,7 +43,7 @@ function render(){
     const liked=new Set(collections.favorites);
     for(const [i,t] of list.slice(0,limit).entries()){
       const row=make('div',undefined,'track'+(state.track===t?' active':''));
-      const title=btn('',()=>{if(view==='queue')player.jump(state.queue.indexOf(t));else player.start(list,i);},'Play '+t.title,'track-main');
+      const title=btn('',()=>{if(view==='queue'){const matchingIndices=state.queue.map((track,index)=>({track,index})).filter(entry=>MusicLibrary.search([entry.track],$('search').value).length);player.jump(matchingIndices[i].index);}else player.start(list,i);},'Play '+t.title,'track-main');
       title.append(make('strong',t.title),make('small',t.artist+(t.composer?' · '+t.composer:'')));
       const heart=btn(liked.has(t.id)?'♥':'♡',()=>favorite(t),'Toggle favorite','icon'+(liked.has(t.id)?' liked':''));heart.setAttribute('aria-pressed',String(liked.has(t.id)));
       const extra=view==='playlist'?btn('−',()=>{collections.playlists[playlistIndex].tracks=collections.playlists[playlistIndex].tracks.filter(id=>id!==t.id);save();render();},'Remove from playlist','icon'):btn('＋',()=>openAdd(t),'Add to playlist','icon');

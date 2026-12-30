@@ -4,13 +4,14 @@ The desktop edition opens Pocket Player in a dedicated application window using 
 
 ## Build status
 
-The desktop source and packaging configuration are available, but binaries are not yet verified or released. Check the repository's [Actions](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) and [Releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) pages for completed builds. Do not treat a source archive as an installer.
+Windows x64 portable and installer preview builds have been compiled locally and published. macOS and Linux packages are not yet published. Manual installation and playback validation remains outstanding. Check the repository's [Actions](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) and [Releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) pages for completed builds. Do not treat a source archive as an installer.
 
-| Platform | Planned package | Architecture |
+| Platform | Package | Status |
 | --- | --- | --- |
-| Windows | Portable EXE and setup EXE | x64 |
-| macOS | DMG | Apple Silicon (arm64) and Intel (x64) |
-| Linux | AppImage and DEB (Debian/Ubuntu/Mint) | x64 |
+| Windows x64 | [Portable EXE](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe) | Published preview |
+| Windows x64 | [Setup EXE](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe) | Published preview |
+| macOS Apple Silicon / Intel | DMG | Pending |
+| Linux x64 | AppImage and DEB (Debian/Ubuntu/Mint) | Pending |
 
 Builds are unsigned unless signing is configured. macOS Gatekeeper and Windows SmartScreen may reject unsigned packages; do not bypass device policies. Linux AppImage compatibility varies by distribution. The player depends on Chromium's audio codecs; actual playback and installation on each OS need testing.
 

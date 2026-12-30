@@ -1,32 +1,42 @@
 'use strict';
-window.createMusicPlayer = function(audio, onTrack, onError) {
-  let tracks = [], index = -1, url = null;
-  function release() {
-    audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
-    if (url) URL.revokeObjectURL(url);
-    url = null;
+window.createMusicPlayer=function(audio,onChange,onError){
+  let queue=[],index=-1,url=null,shuffle=false,repeat='off';
+  let history=[],future=[];
+  function release(){audio.pause();audio.removeAttribute('src');audio.load();if(url)URL.revokeObjectURL(url);url=null;}
+  function notify(){onChange({queue:queue.slice(),index,track:queue[index]||null,shuffle,repeat});}
+  function playAt(i,remember=true){
+    if(i<0||i>=queue.length)return;
+    if(remember&&index>=0&&index!==i)history.push(index);
+    release();index=i;url=URL.createObjectURL(queue[i].file);audio.src=url;notify();
+    audio.play().catch(e=>{if(e.name!=='AbortError')onError('Playback could not start. Try pressing Play again.');});
   }
-  function play(i) {
-    if (i < 0 || i >= tracks.length) return;
-    release();
-    index = i;
-    url = URL.createObjectURL(tracks[i].file);
-    audio.src = url;
-    onTrack(tracks[i], i);
-    audio.play().catch(error => { if (error.name !== 'AbortError') onError('Playback could not start. Try the audio play button.'); });
+  function rebuild(){future=queue.map((_,i)=>i).filter(i=>i!==index);for(let i=future.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[future[i],future[j]]=[future[j],future[i]];}}
+  function start(tracks,i=0){queue=tracks.slice();index=-1;history=[];playAt(i,false);rebuild();}
+  function clear(){release();queue=[];index=-1;history=[];future=[];notify();}
+  function append(track){queue.push(track);if(shuffle)future.push(queue.length-1);notify();}
+  function next(auto=false){
+    if(!queue.length)return;
+    if(auto&&repeat==='one'&&index>=0){audio.currentTime=0;audio.play().catch(()=>{});return;}
+    if(shuffle){
+      if(!future.length&&repeat==='all')rebuild();
+      if(future.length){playAt(future.pop());return;}
+      if(repeat==='all'&&queue.length===1)playAt(0);
+    }else if(index+1<queue.length){playAt(index+1);return;}
+    else if(repeat==='all'){playAt(0);return;}
+    notify();
   }
-  function setTracks(value) {
-    release();
-    tracks = value;
-    index = -1;
-    onTrack(null, index);
+  function previous(){
+    if(index<0)return;
+    if(audio.currentTime>3){audio.currentTime=0;return;}
+    if(shuffle&&history.length){future.push(index);playAt(history.pop(),false);}
+    else if(index>0)playAt(index-1,false);
+    else audio.currentTime=0;
   }
-  function next() { if (index + 1 < tracks.length) play(index + 1); }
-  function previous() { if (index > 0) play(index - 1); }
-  audio.addEventListener('ended', next);
-  audio.addEventListener('error', () => { if (audio.getAttribute('src')) onError('Unable to read this audio file. Check the USB connection and file format.'); });
-  window.addEventListener('pagehide', release);
-  return {setTracks, play, next, previous};
+  function toggle(){if(index<0){if(queue.length)playAt(0);return;}if(audio.paused)audio.play().catch(()=>onError('Unable to play this track.'));else audio.pause();}
+  function jump(i){future=future.filter(x=>x!==i);playAt(i);}
+  function toggleShuffle(){shuffle=!shuffle;history=[];rebuild();notify();}
+  function cycleRepeat(){repeat=({off:'all',all:'one',one:'off'})[repeat];notify();}
+  audio.addEventListener('ended',()=>next(true));
+  audio.addEventListener('error',()=>{if(audio.getAttribute('src'))onError('Could not read this MP3. Check the file and USB connection.');});
+  return {start,clear,append,next,previous,toggle,jump,toggleShuffle,cycleRepeat};
 };

@@ -14,3 +14,12 @@
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Additional audio formats
+*.oga
+*.m4b
+*.aif
+*.aiff
+*.aifc
+*.webm
+*.mp4

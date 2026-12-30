@@ -4,7 +4,7 @@ The desktop edition opens Pocket Player in a dedicated application window using 
 
 ## Build status
 
-The desktop source and packaging configuration are available, but binaries are not yet verified or released. Check the repository's [Actions](../actions) and [Releases](../releases) pages for completed builds. Do not treat a source archive as an installer.
+The desktop source and packaging configuration are available, but binaries are not yet verified or released. Check the repository's [Actions](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) and [Releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) pages for completed builds. Do not treat a source archive as an installer.
 
 | Platform | Planned package | Architecture |
 | --- | --- | --- |

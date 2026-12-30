@@ -2,27 +2,55 @@
 
 **Your music. Your device. No internet required.**
 
-Pocket Player is a lightweight offline music library. Choose the download for your device below.
+A lightweight, offline music library and player for your own audio files. No account, streaming subscription or internet connection required for playback.
 
-## Downloads
+## Download Pocket Player
 
-| Edition | Download | Status |
+### Chromebook / USB — no installation
+
+[![Download Chromebook version](https://img.shields.io/badge/DOWNLOAD-CHROMEBOOK%20%2F%20USB-39764A?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html)
+
+**[Download Pocket Player.html](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html)** · Open in Chrome or Edge. Works on other operating systems with compatible browsers, too.
+
+### Windows 10 / 11 — x64
+
+[![Download Windows installer](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20INSTALLER-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)
+
+**[Download Windows installer](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)** · 121.5 MB · Recommended for normal installation.
+
+[![Download Windows portable](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20PORTABLE-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)
+
+**[Download Windows portable](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)** · 110.5 MB · No installation wizard required.
+
+These are published, unsigned v1.1.0 preview builds, compiled on Windows. Manual installation and full playback validation are not yet documented.
+
+### macOS and Linux
+
+Native packages are not yet published. The HTML edition is available as an alternative.
+
+| Edition | Intended package | Status |
 | --- | --- | --- |
-| **CHROMEBOOK VERSION DOWNLOAD** | [**Download Pocket Player.html**](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html) | Available · no installation |
-| **WINDOWS DESKTOP DOWNLOAD** | Portable EXE (x64) | Desktop preview |
-| **WINDOWS DESKTOP INSTALLER** | Setup EXE (x64) | Desktop preview |
-| **MAC DESKTOP DOWNLOAD — APPLE SILICON** | DMG (arm64) | Desktop preview |
-| **MAC DESKTOP DOWNLOAD — INTEL** | DMG (x64) | Desktop preview |
-| **LINUX DESKTOP DOWNLOAD** | AppImage (x64) | Desktop preview |
-| **LINUX DESKTOP INSTALLER** | DEB (x64) | Desktop preview |
+| macOS — Apple Silicon (M-series) | ARM64 DMG | Pending build |
+| macOS — Intel | x64 DMG | Pending build |
+| Linux — portable | x64 AppImage | Pending build |
+| Linux — installer (Debian, Ubuntu, Mint) | x64 DEB | Pending build |
 
-### [DOWNLOAD DESKTOP PACKAGES — Releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases)
+[View build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) · [Desktop installation notes](docs/windows.md)
 
-The first desktop preview will appear in Releases only after all four platform build jobs, startup checks, and package checks pass. Until the release is visible, native packages are not available. [Check build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml). The preview is unsigned and manual installation and audio tests remain outstanding. See [desktop installation notes](docs/windows.md).
+## Getting started
 
-You do not need to clone the repository, download the source code, or create a GitHub account to download the Chromebook edition. It also works on Windows in Chrome or Edge.
+You do not need Git, Node.js, a GitHub account or the repository's source-code ZIP to use the published versions.
 
-## Chromebook / USB setup
+### Windows
+
+1. Download either the installer or portable EXE above.
+2. For the installer, follow the installation wizard and open Pocket Player from the Start menu or desktop shortcut. For the portable version, open the EXE directly.
+3. Click **Music folder** and choose the folder containing your audio files.
+4. Select a song to begin playback.
+
+The preview executables are unsigned. Windows may display a security warning. Follow your device's security policies and verify the download source.
+
+### Chromebook / USB setup
 
 1. Download **Pocket Player.html** using the link above. If the file opens in a browser, save it as an HTML file.
 2. Put it on your USB drive and create a folder named `Music` alongside it.
@@ -58,11 +86,12 @@ Browser storage is best effort and can be unavailable or device-specific with lo
 - js/playlists.js — collections storage and portable export/import
 - js/app.js — interface and orchestration
 - Music/ and Playlists/ — personal files (excluded from Git)
+- desktop/ — Electron desktop application and packaging configuration
 - docs/ — roadmap and compatibility checks
 
 ## Status
 
-V1.1 multi-format implementation. The standalone launcher contains all six scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
+V1.1 multi-format implementation. Windows portable and installer preview packages are published; macOS and Linux native packages remain pending. The standalone launcher contains all six scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
 
 ## Audio formats
 

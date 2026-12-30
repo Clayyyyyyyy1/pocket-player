@@ -6,7 +6,7 @@ A lightweight music library and player for a USB drive, designed for standard br
 
 1. Download the repository ZIP from GitHub and extract it onto a USB drive.
 2. Place your legally obtained MP3 files in the Music folder. Artist/Album folders are recommended.
-3. Open index.html in Chrome.
+3. Double-click PORTABLE.html on the USB drive to open the self-contained player in Chrome.
 4. Click Music folder and choose the Music directory. If directory selection is unavailable, use Files to select MP3s.
 5. Select a track or press Play all. You can disconnect from the internet.
 
@@ -28,7 +28,8 @@ Browser storage is best effort and can be unavailable or device-specific with lo
 
 ## Project structure
 
-- index.html — local entry point
+- PORTABLE.html — standalone USB launcher, with all CSS and JavaScript embedded and a restrictive content security policy blocking network connections.
+- index.html — development entry point
 - css/styles.css — responsive styling
 - js/metadata.js — bounded ID3 parser
 - js/library.js — indexing and search
@@ -40,4 +41,4 @@ Browser storage is best effort and can be unavailable or device-specific with lo
 
 ## Status
 
-V1 functional implementation. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
+V1 functional implementation. The standalone launcher contains all five scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.

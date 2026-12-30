@@ -17,6 +17,9 @@ main{min-width:0;max-width:1550px;width:100%;padding:22px 26px 44px;margin:0 aut
 @media(max-width:760px){:root{--sidebar:156px}.sidebar{padding:16px 8px}.brand{font-size:14px;gap:6px}.logo{width:28px;height:28px}.logo svg{width:20px;height:20px}.sub{display:none}.sidebar nav button{padding:9px 8px;gap:9px}main{padding:16px}.top{flex-wrap:wrap}.search{width:100%;max-width:none}.hero{flex-wrap:wrap;gap:13px}.table-header,.track{grid-template-columns:24px minmax(0,1fr) 26px 30px 26px;gap:5px}.track-album,.album-label{display:none}.player{gap:9px;padding:12px}.transport{gap:5px}.cover{width:42px;height:42px}.volume label{display:none}}
 @media(max-width:560px){:root{--bar:139px}.layout{display:block}.sidebar{position:static;height:auto;display:block;border-right:0;border-bottom:1px solid var(--line);padding:13px}.brand{margin:0 0 9px}.sidebar nav,#playlists,.sidebar-bottom{display:flex!important;flex-wrap:wrap;flex-direction:row!important}.sidebar nav button{padding:7px;font-size:11px;gap:5px}.sidebar nav button svg{width:14px;height:14px}.sidebar .section-label{margin:5px}.section-heading{margin-top:10px}.sidebar-bottom{padding:5px 0}.sidebar-bottom button{font-size:11px;padding:6px}.sidebar-bottom p{display:none!important}.hero{min-height:0;padding:8px 0 16px;margin:14px 0}.hero h1{font-size:31px}.player{grid-template-columns:1fr 95px;grid-template-rows:auto auto}.playback{grid-column:1/-1;grid-row:2}.volume{grid-row:1;grid-column:2}.now{grid-row:1;grid-column:1}.actions #count{margin-left:0}.groups{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.group-art:has(img){color:transparent}.transport sup{font-size:9px;position:absolute;right:0;top:0}.cover img,.detail-cover img{display:block}
+
 </style>
 
 </head>
@@ -37,12 +40,12 @@ main{min-width:0;max-width:1550px;width:100%;padding:22px 26px 44px;margin:0 aut
 <div class="sidebar-bottom"><button id="export">Export collections</button><button id="import">Import collections</button><input type="file" id="collection-file" accept=".json,application/json" hidden><p class="muted"><span class="status-dot"></span> Offline mode <span class="version">v1.2</span></p></div>
 </aside>
 <main class="library-main">
-<header class="top"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search music" aria-label="Search music"></label><div class="import-actions"><button id="open-folder" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3zM3 7V5h7l2 2"/></svg><span>Open folder</span></button><button id="open-files">Add files</button></div>
+<header class="top"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search music" aria-label="Search music"></label><div class="import-actions"><button id="open-folder" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v11H3zM3 7V5h7l2 2"/></svg><span>Open folder</span></button><button id="open-files">Open files</button></div>
 <input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" multiple accept="audio/*,.mp3,.flac,.m4a,.m4b,.aac,.wav,.ogg,.oga,.opus,.webm,.mp4,.aif,.aiff,.aifc,.wma" hidden></header>
 <section class="hero"><div><p class="section-label">LIBRARY / COLLECTION</p><h1 id="heading">All songs</h1><p id="status" role="status">Choose a folder to load your music collection.</p></div><div class="library-stats" aria-label="Library statistics"><div><strong id="stat-tracks">0</strong><span>Tracks</span></div><div><strong id="stat-albums">0</strong><span>Albums</span></div><div><strong id="stat-artists">0</strong><span>Artists</span></div></div></section>
 <div class="actions"><button id="back" hidden>← Back</button><button id="play-all" class="primary" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="m9 5 12 7-12 7z"/></svg><span>Play all</span></button><button id="shuffle-all" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3l10 12h3M16 14l4 4-4 4M4 18h3l4-5m2-2 4-5h3m-4-4 4 4-4 4"/></svg><span>Shuffle</span></button><button id="delete-playlist" hidden>Delete playlist</button><span id="count" class="muted"></span></div>
 <div id="table-header" class="table-header" hidden><span>#</span><span>Title / artist</span><span class="album-label">Album</span><span></span><span></span><span></span></div><div id="content"></div><button id="more" hidden>Show more</button>
-</main><aside class="now-panel" aria-label="Now playing details"><div class="panel-kicker"><span class="status-dot"></span> NOW PLAYING</div><div id="detail-cover" class="detail-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg></div><h2 id="detail-title">Nothing playing</h2><p id="detail-artist">Choose a track from your library</p><p id="detail-album"></p><div class="panel-divider"></div><div class="panel-kicker">UP NEXT</div><div id="up-next" class="up-next"><p class="muted">Your queue is empty.</p></div><button id="show-queue" class="panel-button">View full queue</button><div class="local-note"><span class="status-dot"></span> Offline · your files stay local</div></aside></div>
+</main><aside class="now-panel" aria-label="Now playing details"><div class="panel-kicker"><span class="status-dot"></span> NOW PLAYING</div><div id="detail-cover" class="detail-cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg></div><h2 id="detail-title">Nothing playing</h2><p id="detail-artist">Choose a track from your library</p><p id="detail-album"></p><div class="panel-divider"></div><div class="panel-kicker" id="queue-label">UP NEXT</div><div id="up-next" class="up-next"><p class="muted">Your queue is empty.</p></div><button id="show-queue" class="panel-button">View full queue</button><div class="local-note"><span class="status-dot"></span> Offline · your files stay local</div></aside></div>
 <footer class="player">
 <div class="now"><div id="cover" class="cover" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg></div><div class="now-text"><strong id="now-title">Nothing playing</strong><span id="now-artist">Select a track</span></div><button id="favorite-now" title="Favorite current track" aria-label="Favorite current track" disabled>♡</button></div>
 <div class="playback"><div class="transport"><button id="shuffle" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3l10 12h3M16 14l4 4-4 4M4 18h3l4-5m2-2 4-5h3m-4-4 4 4-4 4"/></svg></button><button id="previous" aria-label="Previous track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="m19 5-12 7 12 7z"/><path d="M5 5v14"/></svg></button><button id="play" class="round" aria-label="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="m9 5 12 7-12 7z"/></svg></button><button id="next" aria-label="Next track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="m5 5 12 7-12 7z"/><path d="M19 5v14"/></svg></button><button id="repeat" title="Repeat off" aria-label="Repeat off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button></div><div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" disabled><span id="duration">0:00</span></div></div>
@@ -359,7 +362,7 @@ const $=id=>document.getElementById(id);
 const audio=$('audio');
 let tracks=[],view='songs',group=null,playlistIndex=-1,limit=150,generation=0,artGeneration=0,artURL=null,addTrack=null,scanText='';
 const icons={"music":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13M9 9l12-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"2.5\"/><ellipse cx=\"18\" cy=\"16\" rx=\"3\" ry=\"2.5\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path fill=\"currentColor\" stroke=\"none\" d=\"m9 5 12 7-12 7z\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path stroke-width=\"3\" d=\"M9 5v14M15 5v14\"/></svg>","repeat":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3\"/></svg>"};
-let coverUrls=new Map(),artJobs=new Map(),libraryVersion=0,statsVersion=-1;
+let coverUrls=new Map(),artJobs=new Map(),libraryVersion=0,statsVersion=-1,albumObserver=null,albumPending=[],albumActive=0,albumBytes=0;
 let collections=MusicCollections.load(),state={queue:[],index:-1,track:null,shuffle:false,repeat:'off'};
 const player=createMusicPlayer(audio,updatePlayer,message=>{$('status').textContent=message;});
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -385,12 +388,37 @@ function renderNav(){
   $('playlists').replaceChildren(frag);
 }
 function updateStats(){if(statsVersion===libraryVersion)return;statsVersion=libraryVersion;$('stat-tracks').textContent=tracks.length.toLocaleString();$('stat-albums').textContent=new Set(tracks.map(t=>key(t,'albums'))).size.toLocaleString();$('stat-artists').textContent=new Set(tracks.map(t=>t.artist)).size.toLocaleString();}
-function renderQueue(){const frag=document.createDocumentFragment();const upcoming=state.queue.slice(state.index+1,state.index+5);if(!upcoming.length)frag.append(make('p','Your queue is empty.','muted'));else upcoming.forEach((t,i)=>{const b=btn('',()=>player.jump(state.index+1+i),'Play '+t.title);const copy=make('span');copy.append(make('strong',t.title),make('small',t.artist));b.append(make('span',String(i+1)),copy);frag.append(b);});$('up-next').replaceChildren(frag);}
+function renderQueue(){$('queue-label').textContent=state.shuffle?'QUEUE ORDER · SHUFFLE ON':'UP NEXT';const frag=document.createDocumentFragment();const upcoming=state.queue.slice(state.index+1,state.index+5);if(!upcoming.length)frag.append(make('p',state.queue.length?'No tracks after this one.':'Your queue is empty.','muted'));else upcoming.forEach((t,i)=>{const b=btn('',()=>player.jump(state.index+1+i),'Play '+t.title);const copy=make('span');copy.append(make('strong',t.title),make('small',t.artist));b.append(make('span',String(i+1)),copy);frag.append(b);});$('up-next').replaceChildren(frag);}
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%360;}
-function albumArt(t,element){if(!t)return;const id=t.id,version=libraryVersion;let p=artJobs.get(id);if(coverUrls.has(id)){const url=coverUrls.get(id);if(url)putArt(element,url);return;}if(!p){if(artJobs.size>=8){return;}p=MusicMetadata.read(t.file,true).then(d=>{if(version!==libraryVersion)return null;const url=d.art?URL.createObjectURL(d.art):null;if(coverUrls.size>=100){const first=coverUrls.keys().next().value;const stale=coverUrls.get(first);if(stale)URL.revokeObjectURL(stale);coverUrls.delete(first);}coverUrls.set(id,url);return url;}).catch(()=>null).finally(()=>{if(artJobs.get(id)===p)artJobs.delete(id);});artJobs.set(id,p);}p.then(url=>{if(url&&version===libraryVersion&&element.isConnected)putArt(element,url);});}
+function pumpAlbumArt(){
+  while(albumActive<4&&albumPending.length){
+    const {t,element,version}=albumPending.shift();
+    if(version!==libraryVersion||!element.isConnected)continue;
+    const id=t.id;
+    if(coverUrls.has(id)){const u=coverUrls.get(id);if(u)putArt(element,u);continue;}
+    albumActive++;
+    MusicMetadata.read(t.file,true).then(d=>{
+      if(version!==libraryVersion||!element.isConnected)return;
+      if(!d.art){coverUrls.set(id,null);return;}
+      if(coverUrls.size>=200||albumBytes+d.art.size>64*1024*1024)return;
+      const u=URL.createObjectURL(d.art);coverUrls.set(id,u);albumBytes+=d.art.size;putArt(element,u);
+    }).catch(()=>{}).finally(()=>{albumActive--;pumpAlbumArt();});
+  }
+}
+function albumArt(t,element){
+  if(!t)return;
+  if(coverUrls.has(t.id)){const u=coverUrls.get(t.id);if(u)putArt(element,u);return;}
+  if(!albumObserver){
+    albumObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){albumObserver.unobserve(entry.target);const track=artJobs.get(entry.target);artJobs.delete(entry.target);if(track)albumPending.push({t:track,element:entry.target,version:libraryVersion});}
+      pumpAlbumArt();
+    },{rootMargin:'160px'});
+  }
+  artJobs.set(element,t);albumObserver.observe(element);
+}
 function putArt(el,url){const img=make('img');img.alt='';img.loading='lazy';img.src=url;img.addEventListener('error',()=>img.remove());el.replaceChildren(img);}
 function render(){
-  updateStats();const list=visible(),grouped=(view==='albums'||view==='artists')&&group===null;
+  if(albumObserver)albumObserver.disconnect();artJobs.clear();albumPending=[];updateStats();const list=visible(),grouped=(view==='albums'||view==='artists')&&group===null;
   $('table-header').hidden=grouped||!list.length;$('heading').textContent=label();$('back').hidden=group===null;$('delete-playlist').hidden=view!=='playlist';
   $('play-all').disabled=!list.length;$('shuffle-all').disabled=!list.length;
   $('status').textContent=scanText||(!tracks.length?'Choose a folder to load your music collection.':tracks.length.toLocaleString()+' local audio tracks · offline');
@@ -420,16 +448,16 @@ function render(){
 async function loadFiles(files){
   const incoming=MusicLibrary.fromFiles(files);
   if(!incoming.length){$('status').textContent='No supported audio file extensions found. Your existing library was not changed.';return;}
-  const token=++generation;for(const url of coverUrls.values())if(url)URL.revokeObjectURL(url);coverUrls.clear();artJobs.clear();libraryVersion++;tracks=incoming;player.clear();select('songs');scanText='Reading metadata · 0 / '+tracks.length;render();
+  const token=++generation;for(const url of coverUrls.values())if(url)URL.revokeObjectURL(url);coverUrls.clear();albumBytes=0;artJobs.clear();libraryVersion++;tracks=incoming;player.clear();select('songs');scanText='Reading metadata · 0 / '+tracks.length;render();
   await MusicLibrary.enrich(incoming,n=>{if(token===generation){scanText='Reading metadata · '+n+' / '+incoming.length;$('status').textContent=scanText;}},()=>token!==generation);
-  if(token===generation){scanText='';libraryVersion++;render();if(state.track){$('now-title').textContent=state.track.title;$('now-artist').textContent=state.track.artist;}}
+  if(token===generation){scanText='';libraryVersion++;render();if(state.track){$('now-title').textContent=state.track.title;$('now-artist').textContent=state.track.artist;$('detail-title').textContent=state.track.title;$('detail-artist').textContent=state.track.artist;$('detail-album').textContent=state.track.album;renderQueue();}}
 }
 async function setArtwork(track){
   const token=++artGeneration;if(artURL)URL.revokeObjectURL(artURL);artURL=null;$('cover').innerHTML=icons.music;$('detail-cover').innerHTML=icons.music;
   if(!track)return;
-  const data=await MusicMetadata.read(track.file,true);
+  const data=await MusicMetadata.read(track.file,true).catch(()=>({}));
   if(token!==artGeneration||!data.art)return;
-  artURL=URL.createObjectURL(data.art);const img=make('img');img.alt='';img.src=artURL;img.addEventListener('error',()=>{if(token===artGeneration)$('cover').textContent='♫';});$('cover').replaceChildren(img);
+  artURL=URL.createObjectURL(data.art);putArt($('cover'),artURL);putArt($('detail-cover'),artURL);
 }
 function updatePlayer(next){
   const changed=next.track!==state.track;state=next;

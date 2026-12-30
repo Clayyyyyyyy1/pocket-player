@@ -30,7 +30,7 @@ function render(){
   const list=visible(),grouped=(view==='albums'||view==='artists')&&group===null;
   $('heading').textContent=label();$('back').hidden=group===null;$('delete-playlist').hidden=view!=='playlist';
   $('play-all').disabled=!list.length;$('shuffle-all').disabled=!list.length;
-  $('status').textContent=scanText||(!tracks.length?'Choose a folder to load your MP3 collection.':tracks.length.toLocaleString()+' local MP3 tracks · offline');
+  $('status').textContent=scanText||(!tracks.length?'Choose a folder to load your music collection.':tracks.length.toLocaleString()+' local audio tracks · offline');
   renderNav();const target=$('content'),frag=document.createDocumentFragment();
   if(grouped){
     const groups=new Map();
@@ -44,7 +44,7 @@ function render(){
     for(const [i,t] of list.slice(0,limit).entries()){
       const row=make('div',undefined,'track'+(state.track===t?' active':''));
       const title=btn('',()=>{if(view==='queue'){const matchingIndices=state.queue.map((track,index)=>({track,index})).filter(entry=>MusicLibrary.search([entry.track],$('search').value).length);player.jump(matchingIndices[i].index);}else player.start(list,i);},'Play '+t.title,'track-main');
-      title.append(make('strong',t.title),make('small',t.artist+(t.composer?' · '+t.composer:'')));
+      title.append(make('strong',t.title),make('small',t.artist+(t.composer?' · '+t.composer:'')+' · '+t.format.toUpperCase()));
       const heart=btn(liked.has(t.id)?'♥':'♡',()=>favorite(t),'Toggle favorite','icon'+(liked.has(t.id)?' liked':''));heart.setAttribute('aria-pressed',String(liked.has(t.id)));
       const extra=view==='playlist'?btn('−',()=>{collections.playlists[playlistIndex].tracks=collections.playlists[playlistIndex].tracks.filter(id=>id!==t.id);save();render();},'Remove from playlist','icon'):btn('＋',()=>openAdd(t),'Add to playlist','icon');
       row.append(make('span',String(i+1),'track-index'),title,make('span',t.album,'track-album'),heart,btn('≡+',()=>player.append(t),'Add to queue','icon'),extra);frag.append(row);
@@ -56,7 +56,7 @@ function render(){
 }
 async function loadFiles(files){
   const incoming=MusicLibrary.fromFiles(files);
-  if(!incoming.length){$('status').textContent='No MP3 files found. Your existing library was not changed.';return;}
+  if(!incoming.length){$('status').textContent='No supported audio file extensions found. Your existing library was not changed.';return;}
   const token=++generation;tracks=incoming;player.clear();select('songs');scanText='Reading metadata · 0 / '+tracks.length;render();
   await MusicLibrary.enrich(incoming,n=>{if(token===generation){scanText='Reading metadata · '+n+' / '+incoming.length;$('status').textContent=scanText;}},()=>token!==generation);
   if(token===generation){scanText='';render();if(state.track){$('now-title').textContent=state.track.title;$('now-artist').textContent=state.track.artist;}}

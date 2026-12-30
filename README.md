@@ -4,9 +4,9 @@ A lightweight music library and player for a USB drive, designed for standard br
 
 ## Getting started
 
-1. Download the repository ZIP from GitHub and extract it onto a USB drive.
+1. [Download the standalone application](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/download.html) and save it directly onto a USB drive. No other repository files are required.
 2. Place your legally obtained audio files in the Music folder. Artist/Album folders are recommended.
-3. Double-click PORTABLE.html on the USB drive to open the self-contained player in Chrome.
+3. Double-click download.html on the USB drive to open the self-contained player in Chrome.
 4. Click Music folder and choose the Music directory. If directory selection is unavailable, use Files to select audio files.
 5. Select a track or press Play all. You can disconnect from the internet.
 
@@ -28,7 +28,7 @@ Browser storage is best effort and can be unavailable or device-specific with lo
 
 ## Project structure
 
-- PORTABLE.html — standalone USB launcher, with all CSS and JavaScript embedded and a restrictive content security policy blocking network connections.
+- download.html — standalone USB launcher, with all CSS and JavaScript embedded and a restrictive content security policy blocking network connections.
 - index.html — development entry point
 - css/styles.css — responsive styling
 - js/metadata.js — bounded ID3 parser

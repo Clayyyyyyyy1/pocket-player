@@ -1,0 +1,16 @@
+# Personal media and exported data
+/Music/*
+!/Music/.gitkeep
+/Playlists/*
+!/Playlists/.gitkeep
+*.mp3
+*.m4a
+*.flac
+*.wav
+*.ogg
+*.opus
+*.aac
+*.wma
+.DS_Store
+Thumbs.db
+node_modules/

@@ -1,29 +1,43 @@
-# Offline USB Music Player
+# PORTABLE — Offline USB Music Player
 
-A portable, offline music player for USB storage and browser-based playback, including ChromeOS where local HTML and USB access are permitted.
+A lightweight music library and player for a USB drive, designed for standard browser file access and ChromeOS where permitted. No installation, server, build step, account, internet access, or external dependencies.
 
 ## Getting started
 
-1. Download or clone this repository to a USB drive.
-2. Add your own legally obtained MP3 files to `Music/`.
-3. Open `index.html` in Chrome and select the Music folder when prompted.
-4. Play a track. No network, installation or administrator access is required by the application.
+1. Download the repository ZIP from GitHub and extract it onto a USB drive.
+2. Place your legally obtained MP3 files in the Music folder. Artist/Album folders are recommended.
+3. Open index.html in Chrome.
+4. Click Music folder and choose the Music directory. If directory selection is unavailable, use Files to select MP3s.
+5. Select a track or press Play all. You can disconnect from the internet.
 
-Managed devices may restrict local pages or removable storage. Follow your school's device and listening policies.
+On managed Chromebooks, USB storage and local HTML may be restricted. Use this only where your school's policies permit it. This application does not bypass device policies or browser security.
 
-## Architecture
+## Features
 
-- `index.html`: application shell
-- `css/`: local styles
-- `js/`: library, metadata, player, playlist and application logic
-- `assets/`: local artwork and icons
-- `vendor/`: optional locally bundled dependencies
-- `Music/`: personal music files (excluded from Git)
-- `Playlists/`: exported playlist files (excluded from Git)
-- `docs/`: compatibility testing and roadmap
+- Folder and multi-file MP3 import; incremental metadata scanning.
+- Search, album and artist browsing, with composer and genre searchable.
+- Common ID3v2.3/v2.4 and ID3v1 metadata, with filenames as fallback; embedded artwork in the now-playing panel.
+- Playback queue, shuffle, repeat all/one, previous/next, seek, volume, spacebar playback shortcut.
+- Favorites, named playlists, and JSON export/import for transferring collections between devices.
+- Responsive dark interface, accessible controls and bounded list rendering.
+- Audio reads from selected local files using object URLs; no upload or telemetry.
 
-The application uses ordinary browser file input and object URLs; it does not attempt to bypass browser security restrictions. File access is user-selected each session. No telemetry or remote assets.
+## Portable collections
+
+Browser storage is best effort and can be unavailable or device-specific with local HTML files. Use Export collections and save the JSON to the USB Playlists folder. Import collections on another device and reselect the same Music folder. Track references are based on relative path and file size, so retain folder structure and file names. Imports replace existing collections after confirmation. The app cannot silently write to your USB or reopen files without a user selection.
+
+## Project structure
+
+- index.html — local entry point
+- css/styles.css — responsive styling
+- js/metadata.js — bounded ID3 parser
+- js/library.js — indexing and search
+- js/player.js — playback engine
+- js/playlists.js — collections storage and portable export/import
+- js/app.js — interface and orchestration
+- Music/ and Playlists/ — personal files (excluded from Git)
+- docs/ — roadmap and compatibility checks
 
 ## Status
 
-Initial scaffold. Chromebook playback and removable-storage compatibility must be tested on the target device.
+V1 functional implementation. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.

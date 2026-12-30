@@ -37,6 +37,8 @@ Native packages are not yet published. The HTML edition is available as an alter
 
 [View build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) · [Desktop installation notes](docs/windows.md)
 
+**Mobile platforms:** No iOS or Android releases are currently planned.
+
 ## Getting started
 
 You do not need Git, Node.js, a GitHub account or the repository's source-code ZIP to use the published versions.

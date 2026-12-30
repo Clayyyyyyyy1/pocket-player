@@ -24,7 +24,19 @@ A lightweight, offline music library and player for your own audio files. No acc
 
 These are published, unsigned v1.1.0 preview builds, compiled on Windows. Manual installation and full playback validation are not yet documented.
 
-### macOS and Linux
+### Linux — x86-64
+
+[![Download Linux AppImage](https://img.shields.io/badge/DOWNLOAD-LINUX%20APPIMAGE-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)
+
+**[Download Linux AppImage](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)** · 125.6 MB · Portable edition.
+
+[![Download Linux DEB](https://img.shields.io/badge/DOWNLOAD-LINUX%20DEB-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)
+
+**[Download Linux DEB](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)** · 101.2 MB · Installer for Debian, Ubuntu and Linux Mint.
+
+Both Linux packages were built locally using Ubuntu on WSL2 and are published as v1.1.0 previews. Native Linux installation and playback testing remain outstanding.
+
+### macOS
 
 Native packages are not yet published. The HTML edition is available as an alternative.
 
@@ -32,8 +44,6 @@ Native packages are not yet published. The HTML edition is available as an alter
 | --- | --- | --- |
 | macOS — Apple Silicon (M-series) | ARM64 DMG | Pending build |
 | macOS — Intel | x64 DMG | Pending build |
-| Linux — portable | x64 AppImage | Pending build |
-| Linux — installer (Debian, Ubuntu, Mint) | x64 DEB | Pending build |
 
 [View build status](https://github.com/Clayyyyyyyy1/offline-usb-music-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases) · [Desktop installation notes](docs/windows.md)
 
@@ -51,6 +61,13 @@ You do not need Git, Node.js, a GitHub account or the repository's source-code Z
 4. Select a song to begin playback.
 
 The preview executables are unsigned. Windows may display a security warning. Follow your device's security policies and verify the download source.
+
+### Linux
+
+- **AppImage:** Download the file, enable its execute permission (for example, with `chmod +x Pocket-Player-Linux-x86_64.AppImage`), then open it. Some distributions require additional FUSE support.
+- **DEB:** Download the file and install it using your distribution's package installer or run `sudo apt install ./Pocket-Player-Linux-amd64.deb` in its download directory.
+
+Open Pocket Player, choose **Music folder**, and select a track. Linux distribution compatibility and playback still require testing.
 
 ### Chromebook / USB setup
 
@@ -93,7 +110,7 @@ Browser storage is best effort and can be unavailable or device-specific with lo
 
 ## Status
 
-V1.1 multi-format implementation. Windows portable and installer preview packages are published; macOS and Linux native packages remain pending. The standalone launcher contains all six scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
+V1.1 multi-format implementation. Windows and Linux portable and installer preview packages are published; macOS native packages remain pending. The standalone launcher contains all six scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
 
 ## Audio formats
 

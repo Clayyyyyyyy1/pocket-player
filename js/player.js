@@ -7,8 +7,8 @@ window.createMusicPlayer=function(audio,onChange,onError){
   function playAt(i,remember=true){
     if(i<0||i>=queue.length)return;
     if(remember&&index>=0&&index!==i)history.push(index);
-    release();index=i;url=URL.createObjectURL(queue[i].file);audio.src=url;notify();
-    audio.play().catch(e=>{if(e.name!=='AbortError')onError('Playback could not start. Try pressing Play again.');});
+    release();index=i;const t=queue[i],f=t.file;const mime=MusicLibrary.formats[t.format];url=URL.createObjectURL((mime&&(!f.type||f.type==='application/octet-stream'))?f.slice(0,f.size,mime):f);audio.src=url;notify();
+    audio.play().catch(e=>{if(e.name!=='AbortError')onError('Playback could not start. The browser may not support this audio codec, or the file may be damaged.');});
   }
   function rebuild(){future=queue.map((_,i)=>i).filter(i=>i!==index);for(let i=future.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[future[i],future[j]]=[future[j],future[i]];}}
   function start(tracks,i=0){queue=tracks.slice();index=-1;history=[];playAt(i,false);rebuild();}
@@ -37,6 +37,6 @@ window.createMusicPlayer=function(audio,onChange,onError){
   function toggleShuffle(){shuffle=!shuffle;history=[];rebuild();notify();}
   function cycleRepeat(){repeat=({off:'all',all:'one',one:'off'})[repeat];notify();}
   audio.addEventListener('ended',()=>next(true));
-  audio.addEventListener('error',()=>{if(audio.getAttribute('src'))onError('Could not read this MP3. Check the file and USB connection.');});
+  audio.addEventListener('error',()=>{if(audio.getAttribute('src'))onError('Could not play this audio file. Check the codec, file and USB connection; some formats require conversion.');});
   return {start,clear,append,next,previous,toggle,jump,toggleShuffle,cycleRepeat};
 };

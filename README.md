@@ -1,16 +1,28 @@
-# Pocket Player — Offline USB Music Player
+# Pocket Player
 
-A lightweight music library and player for a USB drive, designed for standard browser file access and ChromeOS where permitted. No installation, server, build step, account, internet access, or external dependencies.
+**Your music. Your device. No internet required.**
 
-## Getting started
+Pocket Player is a lightweight offline music library. Choose the download for your device below.
 
-1. [Download the standalone application](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html) and save it directly onto a USB drive. No other repository files are required.
-2. Place your legally obtained audio files in the Music folder. Artist/Album folders are recommended.
-3. Double-click Pocket Player.html on the USB drive to open the self-contained player in Chrome.
-4. Click Music folder and choose the Music directory. If directory selection is unavailable, use Files to select audio files.
-5. Select a track or press Play all. You can disconnect from the internet.
+## Downloads
 
-On managed Chromebooks, USB storage and local HTML may be restricted. Use this only where your school's policies permit it. This application does not bypass device policies or browser security.
+| Edition | Download | Status |
+| --- | --- | --- |
+| **CHROMEBOOK VERSION** | [**Download Pocket Player.html**](https://github.com/Clayyyyyyyy1/offline-usb-music-player/raw/refs/heads/main/Pocket%20Player.html) | Available · no installation |
+| **WINDOWS DESKTOP VERSION** | [Windows desktop information](docs/windows.md) | Native package not yet released |
+| **WINDOWS DESKTOP INSTALLER** | [Windows installer information](docs/windows.md) | EXE installer not yet released |
+
+You do not need to clone the repository, download the source code, or create a GitHub account to download the Chromebook edition. It also works on Windows in Chrome or Edge.
+
+## Chromebook / USB setup
+
+1. Download **Pocket Player.html** using the link above. If the file opens in a browser, save it as an HTML file.
+2. Put it on your USB drive and create a folder named `Music` alongside it.
+3. Copy your own audio files into `Music`.
+4. Open **Pocket Player.html** in Chrome and select **Music folder**.
+5. Select your Music directory and play a track.
+
+The app is entirely offline. On managed Chromebooks, use it only if local HTML and USB access are permitted.
 
 ## Features
 

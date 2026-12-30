@@ -82,13 +82,15 @@
         }
       ],
       "category": "AudioVideo",
-      "maintainer": "Pocket Player contributors <maintainers@example.invalid>",
+      "maintainer": "Farkum Productions <maintainers@example.invalid>",
       "artifactName": "Pocket-Player-Linux-${arch}.${ext}"
-    }
+    },
+    "copyright": "Copyright © 2026 Farkum Productions"
   },
   "author": {
-    "name": "Pocket Player contributors",
+    "name": "Farkum Productions",
     "email": "maintainers@example.invalid"
   },
-  "homepage": "https://github.com/Clayyyyyyyy1/offline-usb-music-player"
+  "homepage": "https://github.com/Clayyyyyyyy1/pocket-player",
+  "license": "MIT"
 }

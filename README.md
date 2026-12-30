@@ -4,6 +4,10 @@
 
 A free, open-source, lightweight offline music library and player for your own audio files. No account, streaming subscription or internet connection required for playback.
 
+Developed by **Farkum Productions**. Free and open-source software released under the MIT License.
+
+Created and maintained by [Clayyyyyyyy1](https://github.com/Clayyyyyyyy1).
+
 ## Download Pocket Player
 
 ### Chromebook / USB — no installation

@@ -17,6 +17,24 @@ const app=join(dist,'js','app.js');
 writeFileSync(app,replaceOnce(readFileSync(app,'utf8'),"const audio=$('audio');","const audio=createDesktopAudio($('audio'));"));
 // Make native folder playback independent of platform-specific custom URL conversion.
 writeFileSync(adapter,replaceOnce(readFileSync(adapter,'utf8'),'mediaURL:native.mediaURL(entry.id)',"mediaURL:'pocket-media://localhost/'+entry.id"));
+
+// Desktop-only efficiency pass: preserve the original browser frontend.
+const presentation=join(dist,'js','presentation.js');
+let optimizedPresentation=readFileSync(presentation,'utf8');
+optimizedPresentation=replaceOnce(optimizedPresentation,"while(running<3&&jobs.length)","while(running<2&&jobs.length)");
+optimizedPresentation=replaceOnce(optimizedPresentation,"let result=null,url;","let result=null,url,im,c;");
+optimizedPresentation=replaceOnce(optimizedPresentation,"const im=new Image();im.src=url;await im.decode();const c=document.createElement('canvas'),size=280","im=new Image();im.src=url;await im.decode();c=document.createElement('canvas');const size=224");
+optimizedPresentation=replaceOnce(optimizedPresentation,"c.toDataURL('image/jpeg',.76)","c.toDataURL('image/jpeg',.72)");
+optimizedPresentation=replaceOnce(optimizedPresentation,"finally{if(url)URL.revokeObjectURL(url);}","finally{if(c){c.width=0;c.height=0;}if(im)im.removeAttribute('src');if(url)URL.revokeObjectURL(url);}");
+optimizedPresentation=replaceOnce(optimizedPresentation,"while(cache.size>180)","while(cache.size>64)");
+optimizedPresentation=replaceOnce(optimizedPresentation,"{rootMargin:'100px'}","{rootMargin:'40px'}");
+writeFileSync(presentation,optimizedPresentation);
+let optimizedApp=readFileSync(app,'utf8');
+optimizedApp=replaceOnce(optimizedApp,"function updatePlayer(next){","let playerRenderPending=false;\nfunction schedulePlayerRender(){if(playerRenderPending)return;playerRenderPending=true;requestAnimationFrame(()=>{playerRenderPending=false;render();});}\nfunction updatePlayer(next){");
+optimizedApp=replaceOnce(optimizedApp,"  if(changed)setArtwork(state.track);\n  render();","  if(changed){setArtwork(state.track);schedulePlayerRender();}else if(view==='queue')schedulePlayerRender();");
+optimizedApp=replaceOnce(optimizedApp,"UI.record(state.track);if(view==='home'&&!$('search').value.trim())render();","UI.record(state.track);if(view==='home'&&!$('search').value.trim())schedulePlayerRender();");
+writeFileSync(app,optimizedApp);
+
 // Temporary generic music-note system icon, not the Pocket Player brand.
 const iconDir=join(here,'src-tauri','icons');mkdirSync(iconDir,{recursive:true});
 function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}

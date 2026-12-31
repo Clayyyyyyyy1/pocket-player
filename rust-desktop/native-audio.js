@@ -30,7 +30,7 @@ window.createDesktopAudio=function(element,send=window.pocketFolder.audio){
     element.addEventListener(name,()=>{if(!isNative()&&current)emit(name);});
   }
   async function poll(){
-    if(polling||!isNative()||!loaded)return;
+    if(polling||!isNative()||!loaded||status.paused||status.ended)return;
     polling=true;const token=epoch;
     try{await enqueue(async t=>update(await command('state'),t),token);}catch(e){report(e,token);}
     finally{polling=false;}

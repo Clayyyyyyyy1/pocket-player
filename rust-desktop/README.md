@@ -47,3 +47,9 @@ Install matching Rust targets first (rustup target add TARGET). Outputs are copi
 - Verify local packaging and unsigned app behavior on actual Windows, macOS and Linux. Audit and update dependencies, fix compilation/runtime defects, add platform tests and resolve any codec gaps before release.
 
 No automatic workflows, releases, or website changes are included.
+
+## Desktop efficiency benchmark (Windows)
+
+The staged Rust frontend now uses a 64-entry artwork cache, 224px thumbnails, two decoding workers, immediate canvas release, coalesced player-triggered rendering, and no native state polling after pause/finish. The root HTML is unchanged. These are hypotheses, not proven RAM reductions; the system webview remains a likely source of fixed overhead.
+
+Before updating, copy the existing portable executable to `local-packages/x86_64-pc-windows-msvc/Pocket-Player-Baseline.exe`. Build locally with `npm.cmd run package` and, from `rust-desktop`, run `& ([scriptblock]::Create((Get-Content .\benchmark-windows.ps1 -Raw)))` in PowerShell. This launches each executable separately, samples total and private working sets and committed private bytes, and attempts to invoke the exact accessible Play button. If unavailable it prompts for playback. Use a settled library, no other player instances, and the same song; verify audible playback. Startup is window appearance only. Shared memory, WMI sampling delays and short-lived processes can affect estimates. No benchmarks are uploaded.

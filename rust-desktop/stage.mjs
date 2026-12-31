@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 const here=dirname(fileURLToPath(import.meta.url)),repo=dirname(here),dist=join(here,'dist');
-function replaceOnce(s,from,to){if(s.split(from).length!==2)throw Error('Unexpected frontend anchor: '+from);return s.replace(from,to);}
+function replaceOnce(s,from,to){s=s.replace(/\r\n/g,'\n');if(s.split(from).length!==2)throw Error('Unexpected frontend anchor: '+from);return s.replace(from,to);}
 rmSync(dist,{recursive:true,force:true});mkdirSync(dist,{recursive:true});
 for(const name of ['index.html','css','js'])cpSync(join(repo,name),join(dist,name),{recursive:true});
 const index=join(dist,'index.html'),adapter=join(dist,'js','folder-access.js');

@@ -35,6 +35,7 @@ function Get-Usage([int]$RootId) {
         PrivateCommit = ($p | Measure-Object PrivateMemorySize64 -Sum).Sum / 1MB
         Count = $p.Count
         CPU = $cpu
+        Processes = @($p | ForEach-Object { [pscustomobject]@{ Name = $_.ProcessName; WorkingSet_MiB = [Math]::Round($_.WorkingSet64/1MB,2); PrivateCommit_MiB = [Math]::Round($_.PrivateMemorySize64/1MB,2) } })
     }
 }
 function Measure-Usage([int]$RootId) {
@@ -64,6 +65,7 @@ function Measure-Usage([int]$RootId) {
         PrivateCommit_MiB = [Math]::Round(($samples | Measure-Object PrivateCommit -Average).Average,2)
         CPU_Percent = [Math]::Round(($samples | Measure-Object CPU -Average).Average,3)
         MeanProcessCount = [Math]::Round(($samples | Measure-Object Count -Average).Average,1)
+        ProcessSnapshot = @($now.Processes)
     }
 }
 function Invoke-PlayButton([Diagnostics.Process]$App) {
@@ -114,6 +116,10 @@ foreach ($exe in $Executables) {
         Start-Sleep -Seconds 5
         Write-Host 'Measuring playback usage...'
         $playing = Measure-Usage $app.Id
+        Write-Host 'Idle process breakdown (last sample):'
+        $idle.ProcessSnapshot | Sort-Object WorkingSet_MiB -Descending | Format-Table -AutoSize | Out-Host
+        Write-Host 'Playback process breakdown (last sample):'
+        $playing.ProcessSnapshot | Sort-Object WorkingSet_MiB -Descending | Format-Table -AutoSize | Out-Host
         $results += [pscustomobject]@{
             Executable = $name
             Size_MiB = [Math]::Round((Get-Item -LiteralPath $fullPath).Length/1MB,2)

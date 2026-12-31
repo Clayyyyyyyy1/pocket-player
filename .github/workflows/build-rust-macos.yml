@@ -1,0 +1,66 @@
+name: Rust macOS preview builds
+on:
+  push:
+    branches:
+      - experimental/rust-rebuild
+    paths:
+      - '.github/workflows/build-rust-macos.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: aarch64-apple-darwin
+            arch: arm64
+            filename: Pocket-Player-macOS-arm64.dmg
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+            arch: x86_64
+            filename: Pocket-Player-macOS-x64.dmg
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: rust-desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Rust and Node dependencies
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add "${{ matrix.target }}"
+          npm install --no-audit --no-fund
+      - name: Run desktop tests
+        run: npm test
+      - name: Compile and package macOS
+        run: npm run package -- "${{ matrix.target }}"
+      - name: Verify architecture and disk image
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="${{ matrix.target }}"
+          test "$(lipo -archs "src-tauri/target/$target/release/pocket-player-rust")" = "${{ matrix.arch }}"
+          shopt -s nullglob
+          packages=("local-packages/$target/"*.dmg)
+          test "${#packages[@]}" -eq 1
+          hdiutil verify "${packages[0]}"
+          mkdir -p release-assets
+          cp "${packages[0]}" "release-assets/${{ matrix.filename }}"
+          ls -lh release-assets
+      - name: Save macOS preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pocket-Player-Rust-macOS-${{ matrix.arch }}
+          path: rust-desktop/release-assets/${{ matrix.filename }}
+          if-no-files-found: error
+          retention-days: 14

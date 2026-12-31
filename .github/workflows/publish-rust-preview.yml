@@ -1,0 +1,74 @@
+name: Publish Pocket Player 1.2.0 preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-rust-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: pocket-player-1-2-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.2.0-windows-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify standalone HTML
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import vm from 'node:vm';
+          const html=readFileSync('Pocket Player.html','utf8');
+          if (/<script\b[^>]*\bsrc\s*=/i.test(html)||/<link\b[^>]*stylesheet/i.test(html)) throw Error('External frontend dependency');
+          if (!html.includes('Home')||!html.includes('Appearance')) throw Error('Missing redesigned UI');
+          const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+          if (!scripts.length) throw Error('Missing embedded JavaScript');
+          for (const [,script] of scripts) new vm.Script(script);
+          NODE
+      - name: Download verified macOS artifacts
+        run: |
+          set -euo pipefail
+          for id in 53007205430 53012339205; do
+            test "$(gh run view "$id" --json status --jq .status)" = completed
+          done
+          test "$(gh run view 53012339205 --json conclusion --jq .conclusion)" = success
+          gh run download 53007205430 --name Pocket-Player-Rust-macOS-x86_64 --dir release-assets
+          gh run download 53012339205 --name Pocket-Player-Rust-macOS-arm64 --dir release-assets
+          test -s release-assets/Pocket-Player-macOS-x64.dmg
+          test -s release-assets/Pocket-Player-macOS-arm64.dmg
+          cp 'Pocket Player.html' release-assets/Pocket-Player-Chromebook.html
+      - name: Verify existing Windows and Linux release files
+        run: |
+          set -euo pipefail
+          for f in Pocket-Player-Windows-Setup-x64.exe Pocket-Player-Windows-Portable-x64.exe Pocket-Player-Linux-amd64.deb Pocket-Player-Linux-x86_64.AppImage; do
+            gh release download "$TAG" --pattern "$f" --dir release-assets
+            test -s "release-assets/$f"
+          done
+          cd release-assets
+          sha256sum *.exe *.deb *.AppImage *.dmg *.html > SHA256SUMS.txt
+      - name: Upload missing release assets and update notes
+        run: |
+          set -euo pipefail
+          for f in Pocket-Player-macOS-x64.dmg Pocket-Player-macOS-arm64.dmg Pocket-Player-Chromebook.html SHA256SUMS.txt; do
+            if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$f"; then
+              mkdir -p existing
+              gh release download "$TAG" --pattern "$f" --dir existing
+              cmp "release-assets/$f" "existing/$f"
+            else
+              gh release upload "$TAG" "release-assets/$f"
+            fi
+          done
+          awk '/^## 1\.1\.0/{exit} {print}' CHANGELOG.md > /tmp/pocket-player-release-notes.md
+          gh release edit "$TAG" --title "Pocket Player 1.2.0 — Cross-Platform Preview" --notes-file /tmp/pocket-player-release-notes.md --prerelease
+          gh release view "$TAG" --json name,assets,url

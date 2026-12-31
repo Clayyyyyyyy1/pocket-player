@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pocket Player (Rust Dev)",
+  "version": "1.2.0",
+  "identifier": "uk.pocketplayer.rustdev",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "node stage.mjs",
+    "beforeDevCommand": "node stage.mjs"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Pocket Player — Rust Development",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 650,
+        "minHeight": 500,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: pocket-media: http://pocket-media.localhost https://pocket-media.localhost; connect-src ipc: http://ipc.localhost https://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ],
+    "targets": "all",
+    "category": "Music",
+    "shortDescription": "Private offline music player",
+    "longDescription": "Experimental native Rust desktop version of Pocket Player.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      }
+    }
+  }
+}

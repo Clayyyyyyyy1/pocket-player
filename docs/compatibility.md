@@ -1,38 +1,22 @@
-# Pocket Player compatibility checklist
+# Compatibility checklist — 1.2.0 preview
 
-Test on the target Chromebook only where school policies permit USB and local playback.
-
-- [ ] Open Pocket Player.html directly from USB in Chrome.
-- [ ] Confirm embedded styles and scripts load from the standalone file.
-- [ ] Select Music folder using the folder picker.
-- [ ] If folder selection is unavailable, test the ordinary audio file picker.
-- [ ] Play, pause, seek, change volume, and advance tracks.
-- [ ] Verify playback and search with Wi-Fi off.
-- [ ] Test a large library and USB removal behavior.
-- [ ] Check keyboard navigation and media controls.
-
-No developer mode, flags, extensions or policy changes are required or intended. File and folder permissions are selected by the user. No claim of target-device compatibility until these checks pass.
-
-## Desktop preview validation
-
-Published packages are available in the [release listing](https://github.com/Clayyyyyyyy1/offline-usb-music-player/releases). Packaging success alone is not proof of runtime compatibility.
-
-| Edition | Packaging status | Runtime validation |
+| Edition | Build status | Runtime validation |
 | --- | --- | --- |
-| Windows x64 portable EXE | Published | Pending documented playback test |
-| Windows x64 setup EXE | Published | Pending documented installation/playback test |
-| Linux x86-64 AppImage | Published, built in WSL2 | Pending on native Linux |
-| Linux amd64 DEB | Published, built in WSL2 | Pending on native Linux |
-| macOS Apple Silicon ZIP | Published, experimental | Pending on actual Apple Silicon Mac |
-| macOS Intel ZIP | Published, experimental | Pending on actual Intel Mac |
+| Windows x64 installer and portable | Compiled and published | Windows local playback exercised; complete installation testing pending |
+| Linux DEB and AppImage | Compiled and published | AppImage started in Ubuntu 26.04 WSL2; native Linux and DEB testing pending |
+| macOS Intel DMG | Compiled, verified | Native installation/playback pending |
+| macOS ARM64 DMG | Cross-compiled on Intel macOS, verified | Native Apple Silicon installation/playback pending |
+| Chromebook / USB HTML | Self-contained redesigned launcher | Actual target Chromebook playback and permission tests pending |
 
-For each desktop edition:
+Check the [release](https://github.com/Clayyyyyyyy1/pocket-player/releases/tag/v1.2.0-windows-preview) and [Actions](https://github.com/Clayyyyyyyy1/pocket-player/actions) for assets and build records.
 
-- [ ] Verify normal startup and installation, where applicable.
-- [ ] Load a local music folder and play representative supported audio files.
-- [ ] Test seek, volume, shuffle, repeat, queue and playlists.
-- [ ] Verify offline operation, collection persistence and JSON import/export.
-- [ ] Check USB removal and unsupported audio behavior.
-- [ ] Confirm normal application exit and relaunch.
+## Runtime acceptance checklist
 
-macOS previews are not Developer ID signed or notarized. Do not bypass operating-system or managed-device security policies; use the HTML edition if the desktop app cannot run normally.
+- [ ] Launch normally and select a local music folder; test offline playback.
+- [ ] Test representative formats, album art, search, queue, seek, volume, shuffle and repeat.
+- [ ] Verify folder restoration, refresh, removed/disconnected folders and relaunch.
+- [ ] Test favorites, playlists and JSON export/import.
+- [ ] Verify appearance modes, keyboard accessibility and large libraries.
+- [ ] Test Chromebook local HTML and USB only where permitted; ordinary file picker fallback if directory access is unavailable.
+
+No bypass of OS or managed-device security policies is intended. Packages are preview builds, not commercially signed/notarized. Older Linux distributions may be incompatible with the Ubuntu 26.04 build.

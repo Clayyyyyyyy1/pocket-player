@@ -2,136 +2,73 @@
 
 **Your music. Your device. No internet required.**
 
-A free, open-source, lightweight offline music library and player for your own audio files. No account, streaming subscription or internet connection required for playback.
-
-Developed by **Farkum Productions**. Free and open-source software released under the MIT License.
-
-Created and maintained by [Clayyyyyyyy1](https://github.com/Clayyyyyyyy1).
+Pocket Player is a free, open-source, offline music library and player for your own audio files. Developed by Farkum Productions, maintained by [Clayyyyyyyy1](https://github.com/Clayyyyyyyy1), and released under the MIT License.
 
 ## Download Pocket Player
 
-### Chromebook / USB — no installation
+**Version 1.2.0 Preview** — redesigned interface and Rust/Tauri desktop rebuild.
 
-[![Download Chromebook version](https://img.shields.io/badge/DOWNLOAD-CHROMEBOOK%20%2F%20USB-39764A?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/raw/refs/heads/main/Pocket%20Player.html)
+[Official download website](https://pocket-player.pages.dev/) · [Release and assets](https://github.com/Clayyyyyyyy1/pocket-player/releases/tag/v1.2.0-windows-preview) · [Changelog](CHANGELOG.md) · [Installation notes](docs/windows.md)
 
-**[Download Pocket Player.html](https://github.com/Clayyyyyyyy1/pocket-player/raw/refs/heads/main/Pocket%20Player.html)** · Open in Chrome or Edge. Works on other operating systems with compatible browsers, too.
+| Edition | Download | Size / format |
+| --- | --- | --- |
+| Windows x64 installer | [Pocket-Player-Windows-Setup-x64.exe](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.2.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe) | 3.32 MiB |
+| Windows x64 portable | [Pocket-Player-Windows-Portable-x64.exe](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.2.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe) | 12.84 MiB |
+| Linux amd64 DEB | [Pocket-Player-Linux-amd64.deb](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.2.0-windows-preview/Pocket-Player-Linux-amd64.deb) | 4.46 MiB |
+| Linux x86-64 AppImage | [Pocket-Player-Linux-x86_64.AppImage](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.2.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage) | 83.85 MiB |
+| macOS Apple Silicon | [Pocket-Player-macOS-arm64.dmg](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.2.0-windows-preview/Pocket-Player-macOS-arm64.dmg) | DMG |
+| macOS Intel | [Pocket-Player-macOS-x64.dmg](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.2.0-windows-preview/Pocket-Player-macOS-x64.dmg) | DMG |
+| Chromebook / USB | [Pocket Player.html](https://github.com/Clayyyyyyyy1/pocket-player/raw/refs/heads/main/Pocket%20Player.html) | Standalone HTML |
 
-### Windows 10 / 11 — x64
-
-[![Download Windows installer](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20INSTALLER-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)
-
-**[Download Windows installer](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Setup-x64.exe)** · 121.5 MB · Recommended for normal installation.
-
-[![Download Windows portable](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20PORTABLE-2864B4?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)
-
-**[Download Windows portable](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Windows-Portable-x64.exe)** · 110.5 MB · No installation wizard required.
-
-These are published, unsigned v1.1.0 preview builds, compiled on Windows. Manual installation and full playback validation are not yet documented.
-
-### Linux — x86-64
-
-[![Download Linux AppImage](https://img.shields.io/badge/DOWNLOAD-LINUX%20APPIMAGE-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)
-
-**[Download Linux AppImage](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-x86_64.AppImage)** · 125.6 MB · Portable edition.
-
-[![Download Linux DEB](https://img.shields.io/badge/DOWNLOAD-LINUX%20DEB-B87524?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)
-
-**[Download Linux DEB](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-Linux-amd64.deb)** · 101.2 MB · Installer for Debian, Ubuntu and Linux Mint.
-
-Both Linux packages were built locally using Ubuntu on WSL2 and are published as v1.1.0 previews. Native Linux installation and playback testing remain outstanding.
-
-### macOS — Apple Silicon and Intel
-
-[![Download macOS Apple Silicon](https://img.shields.io/badge/DOWNLOAD-macOS%20APPLE%20SILICON-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)
-
-**[Download macOS Apple Silicon](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-arm64.zip)** · 120.0 MB · ARM64 ZIP for M-series Macs.
-
-[![Download macOS Intel](https://img.shields.io/badge/DOWNLOAD-macOS%20INTEL-555555?style=for-the-badge)](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)
-
-**[Download macOS Intel](https://github.com/Clayyyyyyyy1/pocket-player/releases/download/v1.1.0-windows-preview/Pocket-Player-macOS-x64.zip)** · 124.7 MB · x64 ZIP for Intel Macs.
-
-Each ZIP contains a macOS .app bundle, packaged on Ubuntu WSL2 using Electron Packager. These are experimental, not Developer ID signed or notarized, and have not been tested on a Mac. Gatekeeper or architecture-specific signing requirements may prevent startup. The HTML edition remains available as an alternative.
-
-[Automated build history](https://github.com/Clayyyyyyyy1/pocket-player/actions/workflows/build-desktop.yml) · [All releases](https://github.com/Clayyyyyyyy1/pocket-player/releases) · [Desktop installation notes](docs/windows.md)
-
-**Mobile platforms:** No iOS or Android releases are currently planned.
+The historical release tag is retained to keep existing download URLs working. Desktop builds are unsigned previews (macOS is not Developer ID signed or notarized); verify the source and respect device security policies. Native macOS installation/playback and broad Linux compatibility remain unverified.
 
 ## Getting started
 
-You do not need Git, Node.js, a GitHub account or the repository's source-code ZIP to use the published versions.
-
-### Windows
-
-1. Download either the installer or portable EXE above.
-2. For the installer, follow the installation wizard and open Pocket Player from the Start menu or desktop shortcut. For the portable version, open the EXE directly.
-3. Click **Music folder** and choose the folder containing your audio files.
-4. Select a song to begin playback.
-
-The preview executables are unsigned. Windows may display a security warning. Follow your device's security policies and verify the download source.
-
-### Linux
-
-- **AppImage:** Download the file, enable its execute permission (for example, with `chmod +x Pocket-Player-Linux-x86_64.AppImage`), then open it. Some distributions require additional FUSE support.
-- **DEB:** Download the file and install it using your distribution's package installer or run `sudo apt install ./Pocket-Player-Linux-amd64.deb` in its download directory.
-
-Open Pocket Player, choose **Music folder**, and select a track. Linux distribution compatibility and playback still require testing.
-
-### macOS
-
-1. In Apple menu > About This Mac, check whether your Mac uses an Apple chip or Intel processor.
-2. Download the corresponding ZIP above and extract it using Archive Utility.
-3. Move Pocket Player.app to Applications and open it normally.
-4. Choose **Music folder** and select your audio files.
-
-These experimental archives are not Developer ID signed or notarized. If macOS blocks the app or it fails to start, use the standalone HTML edition instead; do not bypass security or device policies.
-
-### Chromebook / USB setup
-
-1. Download **Pocket Player.html** using the link above. If the file opens in a browser, save it as an HTML file.
-2. Put it on your USB drive and create a folder named `Music` alongside it.
-3. Copy your own audio files into `Music`.
-4. Open **Pocket Player.html** in Chrome and select **Music folder**.
-5. Select your Music directory and play a track.
-
-The app is entirely offline. On managed Chromebooks, use it only if local HTML and USB access are permitted.
+- **Windows 10/11 x64:** Download the installer or portable EXE; WebView2 must already be installed. Open Pocket Player, select Music folder, and play a track.
+- **Linux x86-64:** For a compatible Debian/Ubuntu-based distribution, install the DEB with the package manager or `sudo apt install ./Pocket-Player-Linux-amd64.deb`. For AppImage, enable execute permission and open it; FUSE or extraction support may be required. Builds were made on Ubuntu 26.04 WSL2; older distributions may not work.
+- **macOS:** Check Apple menu > About This Mac, choose the matching ARM64 or Intel DMG, open it, and copy the application to Applications. Launch normally; if security policy prevents startup, use the HTML edition.
+- **Chromebook / USB:** Save Pocket Player.html, open it in Chrome or Edge and select your music folder (or individual files). No installation or network connection is required for playback. On managed devices use only if permitted.
 
 ## Features
 
-- Folder and multi-format audio import; incremental metadata scanning.
-- Search, album and artist browsing, with composer and genre searchable.
-- Common ID3v2.3/v2.4 and ID3v1, FLAC Vorbis comments and pictures, Ogg Vorbis/Opus comments and pictures, MP4/M4A tags and artwork, WAV INFO and AIFF text/ID3 tags. Other or unsupported metadata falls back to filenames.
-- Playback queue, shuffle, repeat all/one, previous/next, seek, volume, spacebar playback shortcut.
-- Favorites, named playlists, and JSON export/import for transferring collections between devices.
-- Responsive dark interface, accessible controls and bounded list rendering.
-- Audio reads from selected local files using object URLs; no upload or telemetry.
+- Local folder import, refresh and remembered library; browser directory-handle restoration depends on permissions and browser support.
+- Home with recent listening and newly added tracks, artist and album browsing, embedded artwork, search, and a persistent playback bar.
+- Light, dark, device-following and local-time-scheduled appearance.
+- Queue, shuffle, repeat, favorites, playlists, portable JSON collection import/export.
+- Native desktop metadata cache and folder playback; browser edition uses local file APIs and browser codecs.
+- No account, music downloads, telemetry or network requirement during playback. No music is bundled.
+
+Playback depends on the actual codec and platform. Native playback supports common MP3, FLAC, WAV, AAC/MP4, Vorbis and other Symphonia formats; less common codecs and device switching need validation. Browser playback depends on the browser. Unsupported metadata can fall back to filenames.
 
 ## Portable collections
 
-Browser storage is best effort and can be unavailable or device-specific with local HTML files. Use Export collections and save the JSON to the USB Playlists folder. Import collections on another device and reselect the same Music folder. Track references are based on relative path and file size, so retain folder structure and file names. Imports replace existing collections after confirmation. The app cannot silently write to your USB or reopen files without a user selection.
+Use Export collections to save JSON backups, and Import collections to transfer them. Keep your music folder structure and file names; importing replaces collections after confirmation. Desktop native catalog IDs and browser identifiers may differ, so cross-edition matching needs testing. Browser storage is best-effort; the HTML edition cannot silently write to USB or bypass permission prompts.
 
-## Project structure
+## Development
 
-- Pocket Player.html — standalone USB launcher, with all CSS and JavaScript embedded and a restrictive content security policy blocking network connections.
-- index.html — development entry point
-- css/styles.css — responsive styling
-- js/metadata.js — bounded ID3 parser
-- js/metadata-extra.js — additional audio metadata readers
-- js/library.js — indexing and search
-- js/player.js — playback engine
-- js/playlists.js — collections storage and portable export/import
-- js/app.js — interface and orchestration
-- Music/ and Playlists/ — personal files (excluded from Git)
-- desktop/ — Electron desktop application and packaging configuration
-- docs/ — roadmap and compatibility checks
+- `Pocket Player.html` — self-contained browser edition.
+- `index.html`, `css/`, `js/` — shared redesigned interface.
+- `rust-desktop/` — current desktop application, Tauri configuration, native library/audio, tests and local packaging.
+- `desktop/` — legacy Electron source, retained for reference.
+- `docs/` — compatibility checklist, installation notes and roadmap.
 
-## Status
+For native builds install stable Rust, Node.js 22+, and [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). See [Rust build instructions](rust-desktop/README.md). From the repository root:
 
-V1.1 multi-format implementation. All six desktop preview packages are published for Windows, Linux and macOS, alongside the standalone Chromebook/USB HTML. The macOS archives are experimental and runtime validation on actual Macs is outstanding. The standalone launcher contains all six scripts and the stylesheet, with no external resource references. Keep it regenerated when changing the source files. JavaScript syntax and static HTML references checked, plus mock-based library, collections and playback-engine tests. Full browser playback and managed Chromebook compatibility remain unverified. Uncommon ID3 frames, compressed/unsynchronized tags and tags larger than 8 MiB may fall back to filenames. Album grid uses placeholders; embedded artwork appears when a track is selected. No music is bundled.
+```sh
+cd rust-desktop
+npm install
+npm run check
+npm test
+npm run dev
+npm run package
+```
 
-## Audio formats
+Keep personal music, generated packages, local collection exports and credentials out of Git. Regenerate the standalone HTML when shared browser code changes.
 
-Recognized extensions: MP3, FLAC, M4A/M4B, AAC, WAV, OGG/OGA, Opus, WebM, MP4, AIFF/AIF/AIFC and WMA. Playback depends on the browser and the actual codec inside the file. AIFF, WMA, some AAC/MP4 codecs (including ALAC), and unusual WAV codecs may not play; convert unsupported files to MP3 or FLAC. No extra decoder is downloaded or installed. WebM, raw AAC and WMA currently use filename/folder metadata fallback. Files remain local and existing collection identifiers are unchanged.
+## Status and compatibility
+
+All six desktop variants compiled; Windows was exercised locally, Linux AppImage started in WSL2, and both macOS DMGs passed build and architecture verification. Native Mac playback, wider Linux compatibility, managed Chromebook testing, and comprehensive codec checks remain open. See [compatibility checklist](docs/compatibility.md). This is preview software; no iOS or Android release is planned.
 
 ## License
 
-Pocket Player's original source code is available under the [MIT License](LICENSE). You may use, modify and redistribute it, including commercially, subject to the copyright and license notice requirements. Third-party components remain subject to their respective licenses. No music is included.
+Original source: [MIT License](LICENSE). Third-party components retain their own licenses.

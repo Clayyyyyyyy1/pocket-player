@@ -24,7 +24,9 @@
     "files": [
       "main.cjs",
       "player.html",
-      "package.json"
+      "package.json",
+      "preload.cjs",
+      "music-folder.cjs"
     ],
     "asar": true,
     "artifactName": "Pocket-Player-${version}-${os}-${arch}.${ext}",

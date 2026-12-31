@@ -135,3 +135,7 @@ Recognized extensions: MP3, FLAC, M4A/M4B, AAC, WAV, OGG/OGA, Opus, WebM, MP4, A
 ## License
 
 Pocket Player's original source code is available under the [MIT License](LICENSE). You may use, modify and redistribute it, including commercially, subject to the copyright and license notice requirements. Third-party components remain subject to their respective licenses. No music is included.
+
+### Development branch: remembered music folder and refresh
+
+The development source adds a Refresh button beside Music folder. Desktop editions save the last explicitly selected folder locally in the application's user-data directory and restore it at startup. Refresh reuses unchanged track metadata and does not interrupt current playback. Missing or disconnected folders leave playlists and favorites intact. Browser editions can store a directory handle in IndexedDB when supported; browser permission prompts and file-picker fallback still apply. Previously selected individual files are temporary. Published v1.1.0 installers and the distribution website remain unchanged until a separate build/release is approved.

@@ -42,7 +42,7 @@ function render(){
   }else{
     const liked=new Set(collections.favorites);
     for(const [i,t] of list.slice(0,limit).entries()){
-      const row=make('div',undefined,'track'+(state.track===t?' active':''));
+      const row=make('div',undefined,'track'+(state.track?.id===t.id?' active':''));
       const title=btn('',()=>{if(view==='queue'){const matchingIndices=state.queue.map((track,index)=>({track,index})).filter(entry=>MusicLibrary.search([entry.track],$('search').value).length);player.jump(matchingIndices[i].index);}else player.start(list,i);},'Play '+t.title,'track-main');
       title.append(make('strong',t.title),make('small',t.artist+(t.composer?' · '+t.composer:'')+' · '+t.format.toUpperCase()));
       const heart=btn(liked.has(t.id)?'♥':'♡',()=>favorite(t),'Toggle favorite','icon'+(liked.has(t.id)?' liked':''));heart.setAttribute('aria-pressed',String(liked.has(t.id)));
@@ -54,12 +54,50 @@ function render(){
   if(!list.length)frag.append(make('div',tracks.length?'No matching tracks.':'Your library is empty. Choose a music folder to get started.','empty'));
   target.replaceChildren(frag);
 }
-async function loadFiles(files){
+let scanning=false,folderAvailable=false,fallbackRefresh=false;
+function controlsBusy(busy){
+  scanning=busy;
+  for(const id of ['open-folder','open-files'])$(id).disabled=busy;
+  $('refresh-library').disabled=busy||!folderAvailable;
+  $('refresh-library').setAttribute('aria-busy',String(busy));
+}
+async function loadFiles(files,{refresh=false,allowEmpty=false,note=''}={}){
   const incoming=MusicLibrary.fromFiles(files);
-  if(!incoming.length){$('status').textContent='No supported audio file extensions found. Your existing library was not changed.';return;}
-  const token=++generation;tracks=incoming;player.clear();select('songs');scanText='Reading metadata · 0 / '+tracks.length;render();
-  await MusicLibrary.enrich(incoming,n=>{if(token===generation){scanText='Reading metadata · '+n+' / '+incoming.length;$('status').textContent=scanText;}},()=>token!==generation);
-  if(token===generation){scanText='';render();if(state.track){$('now-title').textContent=state.track.title;$('now-artist').textContent=state.track.artist;}}
+  if(!incoming.length&&!allowEmpty){scanText='No supported audio files found. Your existing library was not changed.';render();return;}
+  const token=++generation,previous=new Map(tracks.map(t=>[t.id,t])),changed=[];
+  const next=incoming.map(t=>{
+    const prior=refresh?previous.get(t.id):null;
+    if(prior&&prior.file.lastModified===t.file.lastModified&&prior.file.mediaURL===t.file.mediaURL)return prior;
+    changed.push(t);return t;
+  });
+  scanText='Reading metadata · 0 / '+changed.length;render();
+  await MusicLibrary.enrich(changed,n=>{if(token===generation){scanText='Reading metadata · '+n+' / '+changed.length;$('status').textContent=scanText;}},()=>token!==generation);
+  if(token!==generation)return;
+  tracks=next;
+  scanText=note||(!tracks.length?'Music folder is empty. Add audio files, then refresh.':'');
+  if(refresh)player.reconcile(tracks);
+  else{player.clear();select('songs');}
+  render();
+}
+async function folderOperation(action){
+  if(scanning)return;
+  controlsBusy(true);
+  try{
+    const result=await MusicFolder[action]();
+    if(!result)return;
+    if(result.fallback){
+      fallbackRefresh=action==='refresh';
+      $('folder').click();
+      return;
+    }
+    folderAvailable=true;
+    if(result.permission){scanText='Folder access needs confirmation. Select Refresh to reconnect.';render();return;}
+    await loadFiles(result.files,{refresh:action==='refresh',allowEmpty:true,note:result.note||''});
+  }catch{
+    folderAvailable=action!=='pick'||folderAvailable;
+    scanText='Music folder is unavailable. Reconnect the drive or choose a music folder again.';
+    render();
+  }finally{controlsBusy(false);}
 }
 async function setArtwork(track){
   const token=++artGeneration;if(artURL)URL.revokeObjectURL(artURL);artURL=null;$('cover').textContent='♫';
@@ -89,8 +127,24 @@ function openAdd(t){
 }
 $('navigation').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)select(b.dataset.view);});
 $('back').onclick=()=>select(view);
-$('open-folder').onclick=()=>$('folder').click();$('open-files').onclick=()=>$('files').click();
-for(const id of ['folder','files'])$(id).addEventListener('change',e=>{const chosen=Array.from(e.target.files);e.target.value='';loadFiles(chosen);});
+$('open-folder').onclick=()=>folderOperation('pick');
+$('refresh-library').onclick=()=>folderOperation('refresh');
+$('open-files').onclick=()=>$('files').click();
+for(const id of ['folder','files'])$(id).addEventListener('change',async e=>{
+  const chosen=Array.from(e.target.files);e.target.value='';
+  if(scanning||!chosen.length)return;
+  controlsBusy(true);
+  try{
+    if(id==='folder'){
+      MusicFolder.useFallback();folderAvailable=true;
+      const refresh=fallbackRefresh;fallbackRefresh=false;
+      await loadFiles(chosen,{refresh,note:'Folder access is temporary in this browser. Refresh to select the folder again.'});
+    }else{
+      await loadFiles(chosen,{note:folderAvailable?'Temporary file selection · Refresh to return to your music folder.':''});
+    }
+  }catch{scanText='Unable to read the selected files. Your previous library was retained.';render();}
+  finally{controlsBusy(false);}
+});
 $('search').oninput=()=>{limit=150;render();};$('more').onclick=()=>{limit+=150;render();};
 $('play-all').onclick=()=>{const list=visible();if(list.length)player.start(list);};
 $('shuffle-all').onclick=()=>{const list=visible();if(list.length){if(!state.shuffle)player.toggleShuffle();player.start(list,Math.floor(Math.random()*list.length));}};
@@ -108,3 +162,4 @@ $('export').onclick=()=>MusicCollections.exportData(collections);$('import').onc
 $('collection-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const imported=await MusicCollections.importData(f);if(confirm('Replace current playlists and favorites with this backup?')){collections=imported;save();select('songs');paintFavorite();}}catch(err){$('status').textContent='Import failed: '+err.message;}};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,textarea,button,select,dialog')&&!e.target.isContentEditable){e.preventDefault();$('play').click();}});
 render();timeline();paintPlay();
+folderOperation('restore');

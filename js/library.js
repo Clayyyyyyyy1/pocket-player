@@ -4,7 +4,7 @@ window.MusicLibrary = {
   fromFiles(files) {
     const seen=new Set();
     return Array.from(files).filter(f=>Object.hasOwn(this.formats,f.name.split('.').pop().toLowerCase())&&f.name.includes('.')).map(file=>{
-      const path=file.webkitRelativePath||file.name;
+      const path=file.libraryPath||file.webkitRelativePath||file.name;
       const parts=path.split('/');
       return {file,path,id:JSON.stringify([path,file.size]),format:file.name.split('.').pop().toLowerCase(),title:file.name.replace(/\.[^.]+$/,''),artist:parts.length>3?parts[parts.length-3]:'Unknown artist',album:parts.length>2?parts[parts.length-2]:'Unknown album'};
     }).filter(t=>!seen.has(t.id)&&seen.add(t.id)).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));

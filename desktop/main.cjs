@@ -1,6 +1,8 @@
 'use strict';
 const { app, BrowserWindow, session, Menu } = require('electron');
 const path = require('node:path');
+const musicFolder = require('./music-folder.cjs');
+musicFolder.registerScheme();
 const { pathToFileURL } = require('node:url');
 let win;
 const smoke = process.argv.includes('--smoke-test');
@@ -13,7 +15,7 @@ function createWindow() {
     show: !smoke, title: 'Pocket Player', width: 1180, height: 760,
     minWidth: 650, minHeight: 500, backgroundColor: '#111214',
     autoHideMenuBar: true,
-    webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, spellcheck: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, spellcheck: false }
   });
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event, url) => { if (url !== playerURL) event.preventDefault(); });
@@ -31,6 +33,7 @@ function createWindow() {
   }).catch(err => { console.error('Could not load player:', err); if (smoke) app.exit(1); });
 }
 app.whenReady().then(() => {
+  musicFolder.install(() => win, playerURL, smoke);
   session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*','https://*/*','ws://*/*','wss://*/*'] }, (_details, callback) => callback({ cancel: true }));
   session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);

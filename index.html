@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket Player — Offline music</title>
 <link rel="stylesheet" href="css/styles.css">
-<script defer src="js/metadata.js"></script><script defer src="js/metadata-extra.js"></script><script defer src="js/library.js"></script><script defer src="js/playlists.js"></script><script defer src="js/player.js"></script><script defer src="js/app.js"></script>
+<script defer src="js/metadata.js"></script><script defer src="js/metadata-extra.js"></script><script defer src="js/library.js"></script><script defer src="js/playlists.js"></script><script defer src="js/player.js"></script><script defer src="js/folder-access.js"></script><script defer src="js/app.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -23,7 +23,7 @@
 <div class="sidebar-bottom"><button id="export">Export collections</button><button id="import">Import collections</button><input type="file" id="collection-file" accept=".json,application/json" hidden><p class="muted">Local files only · no account<br>Pocket Player © 2026 Farkum Productions</p></div>
 </aside>
 <main>
-<header class="top"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search music" aria-label="Search music"></label><div class="import-actions"><button id="open-folder" class="primary">＋ Music folder</button><button id="open-files">Files</button></div>
+<header class="top"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search music" aria-label="Search music"></label><div class="import-actions"><button id="open-folder" class="primary">＋ Music folder</button><button id="refresh-library" type="button" title="Refresh music folder" aria-label="Refresh music folder" disabled>↻</button><button id="open-files">Files</button></div>
 <input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" multiple accept="audio/*,.mp3,.flac,.m4a,.m4b,.aac,.wav,.ogg,.oga,.opus,.webm,.mp4,.aif,.aiff,.aifc,.wma" hidden></header>
 <section class="hero"><div><p class="section-label">YOUR MUSIC · ANYWHERE</p><h1 id="heading">All songs</h1><p id="status" role="status">Choose a folder to load your music collection.</p></div><div class="hero-disc" aria-hidden="true">◎</div></section>
 <div class="actions"><button id="back" hidden>← Back</button><button id="play-all" class="primary" disabled>▶ Play all</button><button id="shuffle-all" disabled>Shuffle</button><button id="delete-playlist" hidden>Delete playlist</button><span id="count" class="muted"></span></div>

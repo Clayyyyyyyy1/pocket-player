@@ -27,7 +27,7 @@ SOFTWARE.
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket Player — Offline music</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob: pocket-media:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111214;color:#f4f4f5;--muted:#a3a7af;--line:#303238;--panel:#191b1f;--accent:#c6e2a4;--bar:108px}
 *{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{color:inherit;background:#272a30;border:1px solid transparent;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover:not(:disabled){background:#353940}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button.primary{background:var(--accent);color:#17210d;font-weight:700}button.primary:hover:not(:disabled){background:#d8efbd}button[aria-pressed=true]{color:var(--accent);border-color:#728951}button[hidden],[hidden]{display:none!important}input{color:inherit;background:#25272c;border:1px solid var(--line);border-radius:8px;padding:10px}input[type=range]{padding:0;accent-color:var(--accent);min-width:0;cursor:pointer}
@@ -38,6 +38,8 @@ main{min-width:0;max-width:1450px;width:100%;padding:24px 32px 44px;margin:auto;
 @media(max-width:800px){.layout{grid-template-columns:180px minmax(0,1fr)}main{padding:16px}.sidebar{padding:16px 9px}.brand{font-size:14px}.hero-disc{font-size:90px}.track{grid-template-columns:20px minmax(0,1fr) 30px 30px 30px}.track-album{display:none}.volume label{display:none}.player{gap:10px;padding:12px}.cover{width:43px;height:43px}}
 @media(max-width:590px){:root{--bar:150px}.layout{display:block}.sidebar{position:static;height:auto;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{margin-bottom:6px}.sidebar nav,#playlists,.sidebar-bottom{display:flex!important;flex-wrap:wrap;flex-direction:row!important}.sidebar .section-label{margin:5px}.sidebar-bottom{padding:5px}.sidebar-bottom p{display:none}.top{flex-wrap:wrap}.search{width:100%}.hero{min-height:120px}.hero-disc{display:none}.player{grid-template-columns:1fr 95px;grid-template-rows:auto auto}.playback{grid-column:1/-1;grid-row:2}.volume{grid-row:1;grid-column:2}.now{grid-row:1;grid-column:1}.actions #count{margin-left:0}}
 
+
+#refresh-library{font-size:20px;line-height:1;padding:9px 12px;min-width:42px}.import-actions{flex-wrap:wrap}
 </style>
 
 </head>
@@ -58,7 +60,7 @@ main{min-width:0;max-width:1450px;width:100%;padding:24px 32px 44px;margin:auto;
 <div class="sidebar-bottom"><button id="export">Export collections</button><button id="import">Import collections</button><input type="file" id="collection-file" accept=".json,application/json" hidden><p class="muted">Local files only · no account<br>Pocket Player © 2026 Farkum Productions</p></div>
 </aside>
 <main>
-<header class="top"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search music" aria-label="Search music"></label><div class="import-actions"><button id="open-folder" class="primary">＋ Music folder</button><button id="open-files">Files</button></div>
+<header class="top"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search music" aria-label="Search music"></label><div class="import-actions"><button id="open-folder" class="primary">＋ Music folder</button><button id="refresh-library" type="button" title="Refresh music folder" aria-label="Refresh music folder" disabled>↻</button><button id="open-files">Files</button></div>
 <input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" multiple accept="audio/*,.mp3,.flac,.m4a,.m4b,.aac,.wav,.ogg,.oga,.opus,.webm,.mp4,.aif,.aiff,.aifc,.wma" hidden></header>
 <section class="hero"><div><p class="section-label">YOUR MUSIC · ANYWHERE</p><h1 id="heading">All songs</h1><p id="status" role="status">Choose a folder to load your music collection.</p></div><div class="hero-disc" aria-hidden="true">◎</div></section>
 <div class="actions"><button id="back" hidden>← Back</button><button id="play-all" class="primary" disabled>▶ Play all</button><button id="shuffle-all" disabled>Shuffle</button><button id="delete-playlist" hidden>Delete playlist</button><span id="count" class="muted"></span></div>
@@ -118,7 +120,7 @@ window.MusicMetadata = (() => {
                   const mime=latin.decode(frame.subarray(1,end));
                   const begin=terminator(frame,end+2,frame[0]);
                   if(/^image\/(jpeg|jpg|png|webp|gif)$/i.test(mime) && begin<frame.length)
-                    result.art=file.slice(10+offset+begin,10+offset+len,mime);
+                    result.art=new Blob([frame.subarray(begin)],{type:mime});
                 }
               }
             }
@@ -287,7 +289,7 @@ window.MusicLibrary = {
   fromFiles(files) {
     const seen=new Set();
     return Array.from(files).filter(f=>Object.hasOwn(this.formats,f.name.split('.').pop().toLowerCase())&&f.name.includes('.')).map(file=>{
-      const path=file.webkitRelativePath||file.name;
+      const path=file.libraryPath||file.webkitRelativePath||file.name;
       const parts=path.split('/');
       return {file,path,id:JSON.stringify([path,file.size]),format:file.name.split('.').pop().toLowerCase(),title:file.name.replace(/\.[^.]+$/,''),artist:parts.length>3?parts[parts.length-3]:'Unknown artist',album:parts.length>2?parts[parts.length-2]:'Unknown album'};
     }).filter(t=>!seen.has(t.id)&&seen.add(t.id)).sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}));
@@ -339,12 +341,23 @@ window.createMusicPlayer=function(audio,onChange,onError){
   function playAt(i,remember=true){
     if(i<0||i>=queue.length)return;
     if(remember&&index>=0&&index!==i)history.push(index);
-    release();index=i;const t=queue[i],f=t.file;const mime=MusicLibrary.formats[t.format];url=URL.createObjectURL((mime&&(!f.type||f.type==='application/octet-stream'))?f.slice(0,f.size,mime):f);audio.src=url;notify();
+    release();index=i;const t=queue[i],f=t.file;const mime=MusicLibrary.formats[t.format];if(f.mediaURL){audio.src=f.mediaURL;}else{url=URL.createObjectURL((mime&&(!f.type||f.type==='application/octet-stream'))?f.slice(0,f.size,mime):f);audio.src=url;}notify();
     audio.play().catch(e=>{if(e.name!=='AbortError')onError('Playback could not start. The browser may not support this audio codec, or the file may be damaged.');});
   }
   function rebuild(){future=queue.map((_,i)=>i).filter(i=>i!==index);for(let i=future.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[future[i],future[j]]=[future[j],future[i]];}}
   function start(tracks,i=0){queue=tracks.slice();index=-1;history=[];playAt(i,false);rebuild();}
   function clear(){release();queue=[];index=-1;history=[];future=[];notify();}
+  // Keep the currently playing entry and its source untouched during refresh.
+  function reconcile(tracks){
+    const byId=new Map(tracks.map(t=>[t.id,t])), remap=new Map(), updated=[];
+    for(let i=0;i<queue.length;i++){
+      const t=i===index?queue[i]:byId.get(queue[i].id);
+      if(t){remap.set(i,updated.length);updated.push(t);}
+    }
+    const mapIndices=a=>a.filter(i=>remap.has(i)).map(i=>remap.get(i));
+    index=remap.has(index)?remap.get(index):-1;
+    history=mapIndices(history);future=mapIndices(future);queue=updated;notify();
+  }
   function append(track){queue.push(track);if(shuffle)future.push(queue.length-1);notify();}
   function next(auto=false){
     if(!queue.length)return;
@@ -370,8 +383,98 @@ window.createMusicPlayer=function(audio,onChange,onError){
   function cycleRepeat(){repeat=({off:'all',all:'one',one:'off'})[repeat];notify();}
   audio.addEventListener('ended',()=>next(true));
   audio.addEventListener('error',()=>{if(audio.getAttribute('src'))onError('Could not play this audio file. Check the codec, file and USB connection; some formats require conversion.');});
-  return {start,clear,append,next,previous,toggle,jump,toggleShuffle,cycleRepeat};
+  return {start,clear,reconcile,append,next,previous,toggle,jump,toggleShuffle,cycleRepeat};
 };
+
+</script>
+<script>
+/* js/folder-access.js */
+'use strict';
+window.MusicFolder=(()=>{
+  const native=window.pocketFolder;
+  const supported=typeof window.showDirectoryPicker==='function';
+  let handle=null, fallback=false;
+  function db(){
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open('pocket-player-folder',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('settings');
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error);
+      request.onblocked=()=>reject(Error('Folder storage is blocked.'));
+    });
+  }
+  async function stored(write,value){
+    const d=await db();
+    try{return await new Promise((resolve,reject)=>{
+      const tx=d.transaction('settings',write?'readwrite':'readonly');
+      const store=tx.objectStore('settings');
+      const req=write?store.put(value,'folder'):store.get('folder');
+      let result;
+      req.onsuccess=()=>{result=req.result;};
+      tx.oncomplete=()=>resolve(result);
+      tx.onabort=tx.onerror=()=>reject(tx.error||req.error);
+    });}finally{d.close();}
+  }
+  function nativeFile(entry){
+    const mime=MusicLibrary.formats[entry.name.split('.').pop().toLowerCase()]||'';
+    function range(start,end,type){
+      const length=end-start;
+      const normalize=(v,def)=>{if(v===undefined)return def;v=Math.trunc(Number(v)||0);return v<0?Math.max(length+v,0):Math.min(v,length);};
+      return {name:entry.name,size:length,type,lastModified:entry.lastModified,
+        slice(a,b,t=''){const x=normalize(a,0),y=Math.max(x,normalize(b,length));return range(start+x,start+y,t);},
+        async arrayBuffer(){const data=await native.read(entry.id,start,length);return data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength);}
+      };
+    }
+    return Object.assign(range(0,entry.size,mime),{libraryPath:entry.path,mediaURL:'pocket-media://library/'+entry.id});
+  }
+  async function browserScan(directory){
+    const files=[];
+    async function walk(dir,prefix){
+      for await(const child of dir.values()){
+        if(child.kind==='directory')await walk(child,prefix+child.name+'/');
+        else if(child.kind==='file'&&Object.hasOwn(MusicLibrary.formats,child.name.split('.').pop().toLowerCase())&&child.name.includes('.')){
+          const f=await child.getFile();
+          Object.defineProperty(f,'libraryPath',{value:prefix+child.name});
+          files.push(f);
+        }
+      }
+    }
+    await walk(directory,directory.name+'/');
+    return files;
+  }
+  async function pick(){
+    if(native){const entries=await native.choose();return entries===null?null:{files:entries.map(nativeFile)};}
+    if(!supported)return {fallback:true};
+    try{
+      const chosen=await window.showDirectoryPicker({mode:'read'});
+      const files=await browserScan(chosen);
+      handle=chosen;fallback=false;
+      let note='';
+      try{await stored(true,handle);}catch{note='This browser could not remember your folder between sessions.';}
+      return {files,note};
+    }catch(e){
+      if(e.name==='AbortError')return null;
+      if(e.name==='SecurityError'||e.name==='NotSupportedError')return {fallback:true};
+      throw e;
+    }
+  }
+  async function restore(){
+    if(native){const entries=await native.restore();return entries===null?null:{files:entries.map(nativeFile)};}
+    if(!supported)return null;
+    try{handle=await stored(false);}catch{return null;}
+    if(!handle)return null;
+    if(await handle.queryPermission({mode:'read'})!=='granted')return {permission:true};
+    return {files:await browserScan(handle)};
+  }
+  async function refresh(){
+    if(native){const entries=await native.restore();return entries===null?await pick():{files:entries.map(nativeFile)};}
+    if(fallback||!handle)return {fallback:true};
+    if(await handle.queryPermission({mode:'read'})!=='granted'&&await handle.requestPermission({mode:'read'})!=='granted')return {permission:true};
+    return {files:await browserScan(handle)};
+  }
+  function useFallback(){fallback=true;handle=null;stored(true,null).catch(()=>{});}
+  return {pick,restore,refresh,useFallback};
+})();
 
 </script>
 <script>
@@ -420,7 +523,7 @@ function render(){
   }else{
     const liked=new Set(collections.favorites);
     for(const [i,t] of list.slice(0,limit).entries()){
-      const row=make('div',undefined,'track'+(state.track===t?' active':''));
+      const row=make('div',undefined,'track'+(state.track?.id===t.id?' active':''));
       const title=btn('',()=>{if(view==='queue'){const matchingIndices=state.queue.map((track,index)=>({track,index})).filter(entry=>MusicLibrary.search([entry.track],$('search').value).length);player.jump(matchingIndices[i].index);}else player.start(list,i);},'Play '+t.title,'track-main');
       title.append(make('strong',t.title),make('small',t.artist+(t.composer?' · '+t.composer:'')+' · '+t.format.toUpperCase()));
       const heart=btn(liked.has(t.id)?'♥':'♡',()=>favorite(t),'Toggle favorite','icon'+(liked.has(t.id)?' liked':''));heart.setAttribute('aria-pressed',String(liked.has(t.id)));
@@ -432,12 +535,50 @@ function render(){
   if(!list.length)frag.append(make('div',tracks.length?'No matching tracks.':'Your library is empty. Choose a music folder to get started.','empty'));
   target.replaceChildren(frag);
 }
-async function loadFiles(files){
+let scanning=false,folderAvailable=false,fallbackRefresh=false;
+function controlsBusy(busy){
+  scanning=busy;
+  for(const id of ['open-folder','open-files'])$(id).disabled=busy;
+  $('refresh-library').disabled=busy||!folderAvailable;
+  $('refresh-library').setAttribute('aria-busy',String(busy));
+}
+async function loadFiles(files,{refresh=false,allowEmpty=false,note=''}={}){
   const incoming=MusicLibrary.fromFiles(files);
-  if(!incoming.length){$('status').textContent='No supported audio file extensions found. Your existing library was not changed.';return;}
-  const token=++generation;tracks=incoming;player.clear();select('songs');scanText='Reading metadata · 0 / '+tracks.length;render();
-  await MusicLibrary.enrich(incoming,n=>{if(token===generation){scanText='Reading metadata · '+n+' / '+incoming.length;$('status').textContent=scanText;}},()=>token!==generation);
-  if(token===generation){scanText='';render();if(state.track){$('now-title').textContent=state.track.title;$('now-artist').textContent=state.track.artist;}}
+  if(!incoming.length&&!allowEmpty){scanText='No supported audio files found. Your existing library was not changed.';render();return;}
+  const token=++generation,previous=new Map(tracks.map(t=>[t.id,t])),changed=[];
+  const next=incoming.map(t=>{
+    const prior=refresh?previous.get(t.id):null;
+    if(prior&&prior.file.lastModified===t.file.lastModified&&prior.file.mediaURL===t.file.mediaURL)return prior;
+    changed.push(t);return t;
+  });
+  scanText='Reading metadata · 0 / '+changed.length;render();
+  await MusicLibrary.enrich(changed,n=>{if(token===generation){scanText='Reading metadata · '+n+' / '+changed.length;$('status').textContent=scanText;}},()=>token!==generation);
+  if(token!==generation)return;
+  tracks=next;
+  scanText=note||(!tracks.length?'Music folder is empty. Add audio files, then refresh.':'');
+  if(refresh)player.reconcile(tracks);
+  else{player.clear();select('songs');}
+  render();
+}
+async function folderOperation(action){
+  if(scanning)return;
+  controlsBusy(true);
+  try{
+    const result=await MusicFolder[action]();
+    if(!result)return;
+    if(result.fallback){
+      fallbackRefresh=action==='refresh';
+      $('folder').click();
+      return;
+    }
+    folderAvailable=true;
+    if(result.permission){scanText='Folder access needs confirmation. Select Refresh to reconnect.';render();return;}
+    await loadFiles(result.files,{refresh:action==='refresh',allowEmpty:true,note:result.note||''});
+  }catch{
+    folderAvailable=action!=='pick'||folderAvailable;
+    scanText='Music folder is unavailable. Reconnect the drive or choose a music folder again.';
+    render();
+  }finally{controlsBusy(false);}
 }
 async function setArtwork(track){
   const token=++artGeneration;if(artURL)URL.revokeObjectURL(artURL);artURL=null;$('cover').textContent='♫';
@@ -467,8 +608,24 @@ function openAdd(t){
 }
 $('navigation').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)select(b.dataset.view);});
 $('back').onclick=()=>select(view);
-$('open-folder').onclick=()=>$('folder').click();$('open-files').onclick=()=>$('files').click();
-for(const id of ['folder','files'])$(id).addEventListener('change',e=>{const chosen=Array.from(e.target.files);e.target.value='';loadFiles(chosen);});
+$('open-folder').onclick=()=>folderOperation('pick');
+$('refresh-library').onclick=()=>folderOperation('refresh');
+$('open-files').onclick=()=>$('files').click();
+for(const id of ['folder','files'])$(id).addEventListener('change',async e=>{
+  const chosen=Array.from(e.target.files);e.target.value='';
+  if(scanning||!chosen.length)return;
+  controlsBusy(true);
+  try{
+    if(id==='folder'){
+      MusicFolder.useFallback();folderAvailable=true;
+      const refresh=fallbackRefresh;fallbackRefresh=false;
+      await loadFiles(chosen,{refresh,note:'Folder access is temporary in this browser. Refresh to select the folder again.'});
+    }else{
+      await loadFiles(chosen,{note:folderAvailable?'Temporary file selection · Refresh to return to your music folder.':''});
+    }
+  }catch{scanText='Unable to read the selected files. Your previous library was retained.';render();}
+  finally{controlsBusy(false);}
+});
 $('search').oninput=()=>{limit=150;render();};$('more').onclick=()=>{limit+=150;render();};
 $('play-all').onclick=()=>{const list=visible();if(list.length)player.start(list);};
 $('shuffle-all').onclick=()=>{const list=visible();if(list.length){if(!state.shuffle)player.toggleShuffle();player.start(list,Math.floor(Math.random()*list.length));}};
@@ -486,6 +643,7 @@ $('export').onclick=()=>MusicCollections.exportData(collections);$('import').onc
 $('collection-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const imported=await MusicCollections.importData(f);if(confirm('Replace current playlists and favorites with this backup?')){collections=imported;save();select('songs');paintFavorite();}}catch(err){$('status').textContent='Import failed: '+err.message;}};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,textarea,button,select,dialog')&&!e.target.isContentEditable){e.preventDefault();$('play').click();}});
 render();timeline();paintPlay();
+folderOperation('restore');
 
 </script>
 </body></html>

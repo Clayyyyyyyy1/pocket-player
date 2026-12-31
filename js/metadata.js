@@ -42,7 +42,7 @@ window.MusicMetadata = (() => {
                   const mime=latin.decode(frame.subarray(1,end));
                   const begin=terminator(frame,end+2,frame[0]);
                   if(/^image\/(jpeg|jpg|png|webp|gif)$/i.test(mime) && begin<frame.length)
-                    result.art=file.slice(10+offset+begin,10+offset+len,mime);
+                    result.art=new Blob([frame.subarray(begin)],{type:mime});
                 }
               }
             }

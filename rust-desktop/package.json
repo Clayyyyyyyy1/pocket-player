@@ -1,0 +1,16 @@
+{
+  "name": "pocket-player-rust-dev",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stage": "node stage.mjs",
+    "check": "node stage.mjs && cargo check --manifest-path src-tauri/Cargo.toml",
+    "test": "node --test tests/*.test.mjs && node stage.mjs && cargo test --manifest-path src-tauri/Cargo.toml",
+    "dev": "node stage.mjs && cargo run --manifest-path src-tauri/Cargo.toml",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

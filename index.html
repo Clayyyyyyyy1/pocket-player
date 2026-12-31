@@ -4,37 +4,39 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket Player — Offline music</title>
 <link rel="stylesheet" href="css/styles.css">
-<script defer src="js/metadata.js"></script><script defer src="js/metadata-extra.js"></script><script defer src="js/library.js"></script><script defer src="js/playlists.js"></script><script defer src="js/player.js"></script><script defer src="js/folder-access.js"></script><script defer src="js/app.js"></script>
+<script defer src="js/metadata.js"></script><script defer src="js/metadata-extra.js"></script><script defer src="js/library.js"></script><script defer src="js/playlists.js"></script><script defer src="js/player.js"></script><script defer src="js/folder-access.js"></script><script defer src="js/presentation.js"></script><script defer src="js/app.js"></script>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
-<div class="brand"><span class="logo" aria-hidden="true">◉</span><div>Pocket Player<span class="sub">OFFLINE MUSIC PLAYER</span></div></div>
+<div class="brand"><span class="logo" data-icon="logo" aria-hidden="true"></span><div>Pocket Player<span class="sub">YOUR MUSIC, ANYWHERE</span></div></div>
 <p class="section-label">LIBRARY</p>
 <nav id="navigation" aria-label="Library">
-<button data-view="songs" aria-current="page">♫ &nbsp; All songs</button>
-<button data-view="albums">▣ &nbsp; Albums</button>
-<button data-view="artists">♙ &nbsp; Artists</button>
-<button data-view="favorites">♡ &nbsp; Favorites</button>
-<button data-view="queue">≡ &nbsp; Queue</button>
+<button data-view="home" aria-current="page"><span data-icon="home" aria-hidden="true"></span>Home</button>
+<button data-view="songs"><span data-icon="music" aria-hidden="true"></span>All songs</button>
+<button data-view="albums"><span data-icon="album" aria-hidden="true"></span>Albums</button>
+<button data-view="artists"><span data-icon="artist" aria-hidden="true"></span>Artists</button>
+<button data-view="favorites"><span data-icon="heart" aria-hidden="true"></span>Favorites</button>
+<button data-view="queue"><span data-icon="queue" aria-hidden="true"></span>Queue</button>
 </nav>
 <div class="section-heading"><p class="section-label">PLAYLISTS</p><button id="new-playlist" title="Create playlist" aria-label="Create playlist">+</button></div>
 <div id="playlists"></div>
-<div class="sidebar-bottom"><button id="export">Export collections</button><button id="import">Import collections</button><input type="file" id="collection-file" accept=".json,application/json" hidden><p class="muted">Local files only · no account<br>Pocket Player © 2026 Farkum Productions</p></div>
+<div class="sidebar-bottom"><section class="library-card"><div class="library-label"><span data-icon="folder"></span><strong>Music library</strong><span class="offline-dot" title="Offline"></span></div><p id="library-info">No music loaded</p><div class="library-tools"><button id="open-folder" title="Choose music folder"><span data-icon="folder"></span> Music folder</button><button id="refresh-library" type="button" title="Refresh music folder" aria-label="Refresh music folder" disabled><span data-icon="refresh"></span></button></div><button id="open-files" class="text-button">Choose individual files</button></section><button id="theme-toggle" title="Appearance settings"><span data-icon="settings"></span> Appearance</button><button id="export">Export collections</button><button id="import">Import collections</button><input type="file" id="collection-file" accept=".json,application/json" hidden><p class="muted">Local files only · no account<br>Pocket Player © 2026 Farkum Productions</p></div>
 </aside>
 <main>
-<header class="top"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search music" aria-label="Search music"></label><div class="import-actions"><button id="open-folder" class="primary">＋ Music folder</button><button id="refresh-library" type="button" title="Refresh music folder" aria-label="Refresh music folder" disabled>↻</button><button id="open-files">Files</button></div>
+<header class="top"><label class="search"><span data-icon="search" aria-hidden="true"></span><input id="search" type="search" placeholder="Search songs, albums, artists..." aria-label="Search music"><kbd>Ctrl K</kbd></label><div class="local-status"><span class="offline-dot"></span> Offline</div>
 <input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="files" multiple accept="audio/*,.mp3,.flac,.m4a,.m4b,.aac,.wav,.ogg,.oga,.opus,.webm,.mp4,.aif,.aiff,.aifc,.wma" hidden></header>
-<section class="hero"><div><p class="section-label">YOUR MUSIC · ANYWHERE</p><h1 id="heading">All songs</h1><p id="status" role="status">Choose a folder to load your music collection.</p></div><div class="hero-disc" aria-hidden="true">◎</div></section>
-<div class="actions"><button id="back" hidden>← Back</button><button id="play-all" class="primary" disabled>▶ Play all</button><button id="shuffle-all" disabled>Shuffle</button><button id="delete-playlist" hidden>Delete playlist</button><span id="count" class="muted"></span></div>
+<section class="heading-block"><h1 id="heading">Welcome to Pocket Player</h1><p id="status" role="status">Choose a folder to load your music collection.</p></section>
+<div class="actions" id="library-actions"><button id="back" hidden>← Back</button><button id="play-all" class="primary" disabled>▶ Play all</button><button id="shuffle-all" disabled>Shuffle</button><button id="delete-playlist" hidden>Delete playlist</button><span id="count" class="muted"></span></div>
 <div id="content"></div><button id="more" hidden>Show more</button>
 </main></div>
 <footer class="player">
-<div class="now"><div id="cover" class="cover" aria-hidden="true">♫</div><div class="now-text"><strong id="now-title">Nothing playing</strong><span id="now-artist">Select a track</span></div><button id="favorite-now" title="Favorite current track" aria-label="Favorite current track" disabled>♡</button></div>
-<div class="playback"><div class="transport"><button id="shuffle" aria-label="Shuffle" aria-pressed="false" title="Shuffle">⇄</button><button id="previous" aria-label="Previous track">⏮</button><button id="play" class="round" aria-label="Play">▶</button><button id="next" aria-label="Next track">⏭</button><button id="repeat" title="Repeat off" aria-label="Repeat off">↻</button></div><div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" disabled><span id="duration">0:00</span></div></div>
-<div class="volume"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" step="0.01" value="0.7"></div>
+<div class="now"><div id="cover" class="cover" aria-hidden="true"><span data-icon="music"></span></div><div class="now-text"><strong id="now-title">Nothing playing</strong><span id="now-artist">Select a track</span></div><button id="favorite-now" class="icon" title="Favorite current track" aria-label="Favorite current track" disabled><span data-icon="heart"></span></button></div>
+<div class="playback"><div class="transport"><button id="shuffle" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><span data-icon="shuffle"></span></button><button id="previous" aria-label="Previous track"><span data-icon="previous"></span></button><button id="play" class="round" aria-label="Play"><span data-icon="play"></span></button><button id="next" aria-label="Next track"><span data-icon="next"></span></button><button id="repeat" title="Repeat off" aria-label="Repeat off"><span data-icon="repeat"></span></button></div><div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" disabled><span id="duration">0:00</span></div></div>
+<div class="volume"><label for="volume" title="Volume"><span data-icon="volume" aria-hidden="true"></span><span class="sr-only">Volume</span></label><input id="volume" type="range" min="0" max="1" step="0.01" value="0.7"><button id="queue-toggle" class="icon" title="Show queue" aria-label="Show queue"><span data-icon="queue"></span></button></div>
 <audio id="audio" preload="metadata"></audio>
 </footer>
 <dialog id="playlist-dialog"><form id="playlist-form"><h2 id="dialog-title">Create playlist</h2><label for="playlist-name">Playlist name</label><input id="playlist-name" maxlength="100" required><div class="dialog-actions"><button type="button" id="cancel-dialog">Cancel</button><button type="submit" class="primary">Create</button></div></form></dialog>
 <dialog id="add-dialog"><h2>Add to playlist</h2><div id="playlist-options"></div><button id="close-add">Cancel</button></dialog>
+<dialog id="appearance-dialog"><form id="appearance-form"><h2>Appearance</h2><p class="muted">Choose how Pocket Player looks.</p><label for="appearance-mode">Theme</label><select id="appearance-mode"><option value="system">Follow device</option><option value="light">Always light</option><option value="dark">Always dark</option><option value="schedule">Automatic schedule</option></select><div id="schedule-fields" hidden><label for="light-at">Light mode starts</label><input id="light-at" type="time" value="07:00" required><label for="dark-at">Dark mode starts</label><input id="dark-at" type="time" value="19:00" required><p class="muted">Uses your device's local time. Set times to match daylight or your routine.</p></div><p id="appearance-error" role="alert" class="muted"></p><div class="dialog-actions"><button type="button" id="appearance-cancel">Cancel</button><button class="primary" type="submit">Save</button></div></form></dialog>
 </body></html>

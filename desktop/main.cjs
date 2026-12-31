@@ -13,7 +13,7 @@ app.setName('Pocket Player');
 function createWindow() {
   win = new BrowserWindow({
     show: !smoke, title: 'Pocket Player', width: 1180, height: 760,
-    minWidth: 650, minHeight: 500, backgroundColor: '#111214',
+    minWidth: 650, minHeight: 500, backgroundColor: '#edf2eb',
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, spellcheck: false }
   });
@@ -26,7 +26,7 @@ function createWindow() {
   win.webContents.on('console-message', (_event, details) => { if (details && typeof details === 'object' && details.level === 'error') errors.push(details.message); });
   win.loadFile(player).then(async () => {
     if (!smoke) return;
-    const ok = await win.webContents.executeJavaScript("document.title.includes('Pocket Player') && typeof MusicLibrary === 'object' && typeof MusicMetadata === 'object' && typeof MusicCollections === 'object' && typeof createMusicPlayer === 'function' && !!document.getElementById('open-folder') && document.getElementById('content').textContent.includes('empty')");
+    const ok = await win.webContents.executeJavaScript("document.title.includes('Pocket Player') && typeof MusicLibrary === 'object' && typeof MusicMetadata === 'object' && typeof MusicCollections === 'object' && typeof createMusicPlayer === 'function' && !!document.getElementById('open-folder') && !!document.getElementById('appearance-mode') && document.getElementById('content').textContent.includes('Choose a music folder')");
     console.log('Player startup smoke test:', ok ? 'passed' : 'failed');
     if (errors.length) console.error(errors.join('\n'));
     app.exit(ok && !errors.length ? 0 : 1);

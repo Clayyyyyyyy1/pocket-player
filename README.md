@@ -139,3 +139,7 @@ Pocket Player's original source code is available under the [MIT License](LICENS
 ### Development branch: remembered music folder and refresh
 
 The development source adds a Refresh button beside Music folder. Desktop editions save the last explicitly selected folder locally in the application's user-data directory and restore it at startup. Refresh reuses unchanged track metadata and does not interrupt current playback. Missing or disconnected folders leave playlists and favorites intact. Browser editions can store a directory handle in IndexedDB when supported; browser permission prompts and file-picker fallback still apply. Previously selected individual files are temporary. Published v1.1.0 installers and the distribution website remain unchanged until a separate build/release is approved.
+
+### Development interface
+
+Light glass-inspired design with a local Home screen, embedded artwork, recent listening and imports, favorites, and a persistent playback bar. Appearance defaults to Follow device and responds to OS changes; Always light, Always dark, and a user-defined local-time schedule are available in Appearance. No location or network access is used. The first import is treated as newly added; subsequent imports retain locally saved first-seen times. No accounts, genres view, notifications or lyrics. No release assets or website changes are included.

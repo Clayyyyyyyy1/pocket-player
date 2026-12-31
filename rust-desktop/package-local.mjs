@@ -1,0 +1,21 @@
+import {spawnSync} from 'node:child_process';
+import {existsSync,mkdirSync,copyFileSync,readdirSync} from 'node:fs';
+import {join,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=dirname(fileURLToPath(import.meta.url));
+const cli=join(root,'node_modules','@tauri-apps','cli','tauri.js');
+if(!existsSync(cli))throw Error('Run npm install in rust-desktop first.');
+const args=process.argv.slice(2);
+const target=args[0]||({win32:'x86_64-pc-windows-msvc',darwin:process.arch==='arm64'?'aarch64-apple-darwin':'x86_64-apple-darwin',linux:'x86_64-unknown-linux-gnu'}[process.platform]);
+const allowed={win32:['x86_64-pc-windows-msvc'],darwin:['aarch64-apple-darwin','x86_64-apple-darwin'],linux:['x86_64-unknown-linux-gnu']};
+if(!allowed[process.platform]?.includes(target))throw Error('Build on the matching operating system; supported targets: '+allowed[process.platform]);
+const bundles={win32:'nsis',darwin:'app,dmg',linux:'deb,appimage'}[process.platform];
+const result=spawnSync(process.execPath,[cli,'build','--target',target,'--bundles',bundles],{cwd:root,stdio:'inherit'});
+if(result.status!==0)process.exit(result.status||1);
+const release=join(root,'src-tauri','target',target,'release'),out=join(root,'local-packages',target);
+mkdirSync(out,{recursive:true});
+const selected={win32:['.exe'],darwin:['.dmg'],linux:['.deb','.AppImage']}[process.platform];
+function walk(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const path=join(dir,e.name);if(e.isDirectory()){if(!e.name.endsWith('.app'))walk(path);}else if(selected.some(ext=>e.name.endsWith(ext)))copyFileSync(path,join(out,e.name));}}
+walk(join(release,'bundle'));
+if(process.platform==='win32')copyFileSync(join(release,'pocket-player-rust.exe'),join(out,'Pocket-Player-Windows-Portable-x64.exe'));
+console.log('Local packages:',out,'(unsigned development output; never uploaded).');

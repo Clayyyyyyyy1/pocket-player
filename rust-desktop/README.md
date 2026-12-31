@@ -1,37 +1,49 @@
 # Pocket Player — experimental Rust desktop
 
-This is the first migration milestone, not a release or a replacement for the working Electron/HTML editions. All files are isolated in this directory. The root standalone HTML is deliberately byte-for-byte unchanged. The stage script copies the existing redesigned modular frontend and changes only its desktop bridge in the generated dist folder.
+This branch contains the desktop migration source. It is NOT a verified release. The shared redesigned UI is copied into a generated desktop frontend. The standalone HTML, Electron fallback and published editions remain untouched.
 
-## Implemented
+## Architecture
 
-- Tauri 2 application shell using the platform WebView; no bundled Chromium.
-- Native Rust folder selection, recursion, audio-extension filtering, refresh, and SQLite persistence of the selected folder and file catalog. A complete successful scan commits the catalog; unavailable folders leave the previous catalog intact. No music files are modified.
-- Read-only file access using opaque per-session IDs; no general file, shell, updater or network API exposed to the renderer. Symlinks and escaping canonical paths are excluded. Metadata reads are limited to 8 MiB per request.
-- Local media URI handler with byte-range and HEAD responses. This is transitional webview playback, not the final Rust audio engine. Non-range GET requests exceeding 64 MiB are rejected; cross-platform custom-scheme playback, seeking and codec support must be validated before shipping.
-- Existing home, artwork, collections, refresh, and system/scheduled appearance UI reused without changes to the browser edition.
-- Separate development app identifier and data directory. Existing Electron settings are not automatically imported; export/import collections remains available.
-- Generated transparent development-only system icon, not a product logo.
+- Tauri 2 with platform WebView, native Rust file catalog and SQLite remembered folder.
+- Lofty metadata parsing and persistent size/mtime-keyed SQLite tag cache. Artwork is extracted on demand and uses the existing UI thumbnail cache. Unsupported tags fall back to the original parser.
+- Rodio/CPAL/Symphonia native playback for tracks in selected music folders: play, pause, volume, duration, seek and completion. Queue, shuffle and repeat remain in shared JavaScript. Individual files selected through the browser file picker use webview playback. Some codecs (notably Opus/WebM/WMA) and output-device hot swapping need additional validation; unsupported audio reports a playback error rather than silently playing something else.
+- Offline CSP, opaque read-only file tokens, no arbitrary frontend filesystem access. No lyrics, network services or accounts. Existing collections may be transferred through export/import.
+- Six local packaging targets: Windows NSIS + executable, macOS ARM64/Intel DMG, Linux DEB/AppImage. Desktop build identifier remains isolated from Electron. No package signing or upload. The portable Windows executable requires WebView2 already available; no runtime installer is bundled.
 
-## Local development (no GitHub Actions)
+## Compile and test locally
 
-Install the current stable Rust toolchain, Node.js 22+, and the Tauri prerequisites for your operating system: https://v2.tauri.app/start/prerequisites/
+Install current stable Rust, Node.js 22+, and platform prerequisites: https://v2.tauri.app/start/prerequisites/
+Linux additionally needs libasound2-dev for CPAL; use compatible WebKitGTK development libraries per Tauri documentation. On Windows install the MSVC C++ build tools and WebView2; on macOS use Xcode Command Line Tools.
 
-From this directory:
+From the repository checkout:
 
-    npm run stage
+    cd rust-desktop
+    npm install
     npm run check
     npm test
     npm run dev
 
-These are local commands; Cargo may download build dependencies on the first run. The player itself is intended to be offline. The Rust compiler, system WebView development libraries and native audio/runtime tests are required before claiming compatibility. No Cargo.lock is fabricated; generate and commit it after a real dependency resolution. The Tauri configuration intentionally disables packaging.
+The first commands can download dependencies. Commit actual generated Cargo.lock and package-lock.json after resolving dependencies; neither is fabricated here. Native app code has not been compiled in the editing environment.
 
-## Remaining milestones
+## Local packaging (only after runtime testing)
 
-1. Compile and run on Windows, macOS and Linux; exercise native folder persistence, ranges, disconnected drives, metadata, themes, and 1,000+ track performance.
-2. Replace JavaScript metadata parsing with Rust (evaluate Lofty) and implement a persistent tag/artwork cache. The current SQLite catalog stores file inventory, not parsed tags; startup still scans the folder and the UI reads tags.
-3. Implement a native Rust audio engine (evaluate Rodio/CPAL and Symphonia), test output-device changes, playback/seek/pause, shuffle/repeat, volume and codec parity. Preserve the browser audio backend for standalone HTML.
-4. Add opt-in local package scripts and verify six outputs: Windows installer and portable executable, macOS ARM64 and Intel, Linux DEB and AppImage. A portable Windows executable may require installed WebView2; Linux requires compatible WebKitGTK/GStreamer until native decoding is complete.
-5. Compare installer size, startup, RAM, CPU and scanning against Electron on actual machines. Audit dependency licenses and offline security, pin resolved dependencies, and test unsigned platform distribution.
-6. Only after explicit approval, enable packaging/publishing and update the distribution website.
+    npm run package
 
-No GitHub workflows have been added, dispatched or modified.
+On a matching host, specify an architecture as needed:
+
+    npm run package -- x86_64-pc-windows-msvc
+    npm run package -- aarch64-apple-darwin
+    npm run package -- x86_64-apple-darwin
+    npm run package -- x86_64-unknown-linux-gnu
+
+Install matching Rust targets first (rustup target add TARGET). Outputs are copied to local-packages/TARGET; these are unsigned development artifacts. No GitHub workflow is run, and no publication is attempted. The Mac DMG is a local test distribution rather than the older release ZIP. Tauri CLI packaging and icon compatibility still require validation.
+
+## Acceptance tests before release
+
+- Cold launch and automatic folder restore, disconnected drive and reconnect, refresh with additions/removals, duplicate track IDs, playlists/favorites export/import.
+- MP3/FLAC/M4A/AAC/WAV/Vorbis/AIFF samples, unsupported codec messaging, embedded art, seek, pause/resume, repeat and shuffled queue, fast track changes, volume, output-device disconnects.
+- Light/dark/device/schedule behavior and responsive home/library on all platforms.
+- 1,000+ and 10,000+ track scans; compare cold/warm startup, RAM, CPU, installation size and playback to Electron. SQLite stores tags but still enumerates the selected folder on startup. Cover thumbnails currently cache in memory.
+- Verify local packaging and unsigned app behavior on actual Windows, macOS and Linux. Audit and update dependencies, fix compilation/runtime defects, add platform tests and resolve any codec gaps before release.
+
+No automatic workflows, releases, or website changes are included.

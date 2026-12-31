@@ -15,5 +15,5 @@ test('desktop bridge exposes only intended folder commands and raw byte reads',a
   assert.equal(calls[2][1].length,3);
   assert.equal(window.pocketFolder.mediaURL(id),'pocket-media://localhost/'+id);
   assert.throws(()=>window.pocketFolder.mediaURL('../secret'));
-  assert.deepEqual(Object.keys(window.pocketFolder),['choose','restore','read','mediaURL']);
+  assert.deepEqual(Object.keys(window.pocketFolder),['choose','restore','read','tags','artwork','audio','mediaURL']);
 });

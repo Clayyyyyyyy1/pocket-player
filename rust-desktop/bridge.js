@@ -12,6 +12,9 @@
       if(ArrayBuffer.isView(bytes))return new Uint8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength);
       throw Error('Unexpected binary response');
     },
+    tags:id=>core.invoke('music_tags',{id}),
+    artwork:async id=>new Uint8Array(await core.invoke('music_artwork',{id})),
+    audio:(action,id=null,value=null)=>core.invoke('audio_command',{action,id,value}),
     mediaURL:id=>{
       if(!/^[a-f0-9]{32}$/.test(id))throw Error('Invalid track token');
       return core.convertFileSrc(id,'pocket-media');

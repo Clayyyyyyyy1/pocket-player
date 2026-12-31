@@ -42,7 +42,7 @@ pub struct Track {
 #[derive(Clone, Debug)]
 pub struct Entry {
     pub track: Track,
-    absolute: PathBuf,
+    pub(crate) absolute: PathBuf,
     root: PathBuf,
     pub content_type: &'static str,
 }
@@ -52,7 +52,7 @@ struct Snapshot {
     entries: HashMap<String, Entry>,
 }
 pub struct Library {
-    db: PathBuf,
+    pub(crate) db: PathBuf,
     scan_gate: Mutex<()>,
     snapshot: RwLock<Snapshot>,
 }
@@ -62,11 +62,12 @@ impl Library {
         let lib = Self { db, scan_gate: Mutex::new(()), snapshot: RwLock::new(Snapshot::default()) };
         lib.connection()?.execute_batch(
             "CREATE TABLE IF NOT EXISTS preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-             CREATE TABLE IF NOT EXISTS catalog (path TEXT PRIMARY KEY, size INTEGER NOT NULL, modified_ms INTEGER NOT NULL);"
+             CREATE TABLE IF NOT EXISTS catalog (path TEXT PRIMARY KEY, size INTEGER NOT NULL, modified_ms INTEGER NOT NULL);
+             CREATE TABLE IF NOT EXISTS tags (path TEXT PRIMARY KEY, size INTEGER NOT NULL, modified_ms INTEGER NOT NULL, json TEXT NOT NULL);"
         ).map_err(err)?;
         Ok(lib)
     }
-    fn connection(&self) -> Result<Connection> { Connection::open(&self.db).map_err(err) }
+    pub(crate) fn connection(&self) -> Result<Connection> { Connection::open(&self.db).map_err(err) }
     pub fn restore(&self) -> Result<Option<Vec<Track>>> {
         let _gate = self.scan_gate.lock().map_err(err)?;
         let root: Option<String> = self.connection()?.query_row(

@@ -10,6 +10,13 @@ const index=join(dist,'index.html'),adapter=join(dist,'js','folder-access.js');
 writeFileSync(index,replaceOnce(readFileSync(index,'utf8'),'<script defer src="js/folder-access.js"></script>','<script defer src="js/tauri-bridge.js"></script><script defer src="js/folder-access.js"></script>'));
 writeFileSync(adapter,replaceOnce(readFileSync(adapter,'utf8'),"mediaURL:'pocket-media://library/'+entry.id","mediaURL:native.mediaURL(entry.id)"));
 cpSync(join(here,'bridge.js'),join(dist,'js','tauri-bridge.js'));
+for(const name of ['native-audio.js','native-metadata.js'])cpSync(join(here,name),join(dist,'js',name));
+writeFileSync(index,replaceOnce(readFileSync(index,'utf8'),'<script defer src="js/presentation.js"></script>','<script defer src="js/native-metadata.js"></script><script defer src="js/native-audio.js"></script><script defer src="js/presentation.js"></script>'));
+writeFileSync(adapter,replaceOnce(readFileSync(adapter,'utf8'),'libraryPath:entry.path,mediaURL:', 'libraryPath:entry.path,nativeId:entry.id,mediaURL:'));
+const app=join(dist,'js','app.js');
+writeFileSync(app,replaceOnce(readFileSync(app,'utf8'),"const audio=$('audio');","const audio=createDesktopAudio($('audio'));"));
+// Make native folder playback independent of platform-specific custom URL conversion.
+writeFileSync(adapter,replaceOnce(readFileSync(adapter,'utf8'),'mediaURL:native.mediaURL(entry.id)',"mediaURL:'pocket-media://localhost/'+entry.id"));
 // A transparent development-only system icon; no provisional Pocket Player branding.
 const iconDir=join(here,'src-tauri','icons');mkdirSync(iconDir,{recursive:true});
 function crc32(bytes){let c=0xffffffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
@@ -19,4 +26,7 @@ const png=Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih
 writeFileSync(join(iconDir,'icon.png'),png);
 const ico=Buffer.alloc(22);ico.writeUInt16LE(1,2);ico.writeUInt16LE(1,4);ico[6]=32;ico[7]=32;ico.writeUInt16LE(1,10);ico.writeUInt16LE(32,12);ico.writeUInt32LE(png.length,14);ico.writeUInt32LE(22,18);
 writeFileSync(join(iconDir,'icon.ico'),Buffer.concat([ico,png]));
+// macOS development bundle icon: ICNS container wrapping the same PNG.
+const icns=Buffer.alloc(16);icns.write('icns',0);icns.writeUInt32BE(16+png.length,4);icns.write('icp5',8);icns.writeUInt32BE(8+png.length,12);
+writeFileSync(join(iconDir,'icon.icns'),Buffer.concat([icns,png]));
 console.log('Staged desktop-only frontend; standalone HTML and Electron source untouched.');
